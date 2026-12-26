@@ -4,7 +4,7 @@ import os
 import time
 from email.utils import parseaddr
 
-from google.auth.exceptions import GoogleAuthError
+from google.auth.exceptions import GoogleAuthError, RefreshError
 from google.auth.transport.requests import Request
 from google.oauth2.credentials import Credentials
 from google_auth_oauthlib.flow import InstalledAppFlow
@@ -26,8 +26,15 @@ def _sign_in(settings: Settings) -> Credentials:
     if creds and creds.valid:
         return creds
     if creds and creds.expired and creds.refresh_token:
-        creds.refresh(Request())
+        try:
+            creds.refresh(Request())
+        except RefreshError as error:
+            if error.retryable:
+                raise
+            creds = None  # Google has ended this sign-in, so ask the user to sign in again
     else:
+        creds = None
+    if creds is None:
         if not settings.google_credentials.exists():
             raise MailboxError(
                 f"{settings.google_credentials.name} is missing. Download an OAuth desktop client "

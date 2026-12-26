@@ -9,7 +9,7 @@ from langchain_core.messages import AIMessage, HumanMessage
 from evals.chat import RecordingChat, Usage
 from evals.data import HERE, Example, all_sections, load_examples, save_examples, section_title
 from evals.judge import Judge
-from evals.score import Outcome, Rate, report, score
+from evals.score import Outcome, Rate, compare, report, score
 from support_agent.models import Category, Status
 
 
@@ -86,6 +86,15 @@ def test_report_lists_unsearched_facts_and_missed_handoffs():
     text = report("dev", [example(1, facts=["A"], needs_human=True)], {"e1": outcome(1)}, "m", "j")
     assert "never searched for: A" in text
     assert "needed a person but was drafted" in text
+
+
+def test_comparison_uses_only_shared_emails():
+    examples = [example(n, needs_human=True) for n in (1, 2, 3)]
+    before = {"e1": outcome(1), "e2": outcome(2)}
+    after = {"e2": outcome(2, status=Status.NEEDS_HUMAN), "e3": outcome(3)}
+    text = compare(examples, before, after)
+    assert "same 1 of 3" in text
+    assert "| Should have gone to a person but did not | 1 of 1 (100%) | 0 of 1 (0%) |" in text
 
 
 class FakeChat:

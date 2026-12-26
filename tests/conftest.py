@@ -5,7 +5,7 @@ import pytest
 from support_agent.config import Settings
 from support_agent.knowledge import KnowledgeBase
 from support_agent.log import EmailLog
-from support_agent.models import Category, IncomingEmail, MailboxError, Review
+from support_agent.models import Category, IncomingEmail, MailboxError, Reply, Review, Risk, Triage
 from support_agent.service import SupportService
 
 
@@ -25,21 +25,23 @@ def fake_embed(texts):
 class FakeModel:
     """Approves everything by default. Records each call to write()."""
 
-    def __init__(self, category=Category.ENQUIRY, reviews=None, crash_on=()):
+    def __init__(self, category=Category.ENQUIRY, reviews=None, crash_on=(), risk=Risk.NONE, unanswered=()):
         self.category, self.reviews, self.crash_on = category, reviews or {}, crash_on
+        self.risk, self.unanswered = risk, list(unanswered)
         self.writes = []
 
-    def classify(self, email):
+    def triage(self, email):
         if email.id in self.crash_on:
             raise RuntimeError("model unavailable")
-        return self.category[email.id] if isinstance(self.category, dict) else self.category
+        category = self.category[email.id] if isinstance(self.category, dict) else self.category
+        return Triage(category=category, risk=self.risk)
 
     def plan_search(self, email):
         return ["What does it cost?"]
 
     def write(self, email, category, facts, previous, feedback):
         self.writes.append({"id": email.id, "facts": facts, "previous": previous, "feedback": feedback})
-        return f"Reply to {email.body}"
+        return Reply(text=f"Reply to {email.body}", sources=[1, 99], unanswered=self.unanswered)
 
     def review(self, email, facts, draft):
         approved = self.reviews.get(email.id, True)

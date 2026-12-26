@@ -213,7 +213,7 @@ st.markdown("""
 
 STEP_TEXT = {
     "screen": "Checked the message",
-    "classify": "Classified",
+    "triage": "Classified",
     "research": "Searched company knowledge",
     "write": "Wrote a draft",
     "check_draft": "Reviewed the draft",
@@ -241,6 +241,7 @@ def describe(step: str, changes: dict) -> str:
 
 
 def run_agent(make_mailbox, demo: bool) -> None:
+    problem = ""
     with st.status("Working...", expanded=True) as box:
         try:
             service = create_service(settings, make_mailbox(), demo=demo)
@@ -248,16 +249,18 @@ def run_agent(make_mailbox, demo: bool) -> None:
                 lambda email, step, changes: box.text(f"{email.sender}: {describe(step, changes)}")
             )
         except (MailboxError, ModelError, ValueError) as error:
-            box.update(label="Could not run", state="error")
-            st.error(str(error))
-            return
-        failed = sum(result.status is Status.FAILED for result in results)
-        label = f"Handled {len(results)} email(s)" if results else "No new email to handle"
-        box.update(
-            label=f"{label}, {failed} failed" if failed else label,
-            state="error" if failed else "complete",
-            expanded=False,
-        )
+            problem = str(error)
+            box.update(label="Could not run", state="error", expanded=False)
+        else:
+            failed = sum(result.status is Status.FAILED for result in results)
+            label = f"Handled {len(results)} email(s)" if results else "No new email to handle"
+            box.update(
+                label=f"{label}, {failed} failed" if failed else label,
+                state="error" if failed else "complete",
+                expanded=False,
+            )
+    if problem:  # outside the box, which hides its contents when it closes
+        st.error(problem)
 
 
 def show_log(demo: bool) -> None:
@@ -294,7 +297,10 @@ def show_log(demo: bool) -> None:
         if result.reason:
             st.text(result.reason)
         if result.draft:
-            with st.expander("View draft"):
+            suggestion = result.status is not Status.DRAFTED
+            with st.expander("View suggested reply (not saved to Gmail)" if suggestion else "View draft"):
+                if result.sources:
+                    st.caption("Based on: " + ", ".join(result.sources))
                 st.text_area("Draft", result.draft, height=260, key=f"draft-{result.email_id}", disabled=True)
 
 

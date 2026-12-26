@@ -1,7 +1,10 @@
+import sqlite3
+
 import pytest
 
+from support_agent.graph import FACT_NOTE
 from support_agent.log import MAX_RUNS, EmailLog
-from support_agent.models import Category, ModelError, Status
+from support_agent.models import Category, ModelError, Risk, Status
 
 from .conftest import FakeMailbox, FakeModel, make_email
 
@@ -21,7 +24,7 @@ def test_enquiry_is_researched_and_drafted(make_service, log):
 
 def test_nothing_carries_over_between_customers(make_service):
     emails = [make_email(1, body="SECRET"), make_email(2)]
-    model = FakeModel({"id-1": Category.ENQUIRY, "id-2": Category.COMPLAINT}, reviews={"id-1": False})
+    model = FakeModel({"id-1": Category.ENQUIRY, "id-2": Category.FEEDBACK}, reviews={"id-1": False})
     results = make_service(model, FakeMailbox(emails)).process_inbox()
 
     second = [write for write in model.writes if write["id"] == "id-2"]
@@ -114,18 +117,18 @@ def test_email_without_text_goes_to_a_person(make_service):
 def test_model_outage_stops_the_scan_without_using_up_tries(make_service, log):
     model, mailbox = FakeModel(), FakeMailbox([make_email(1), make_email(2)])
     service = make_service(model, mailbox)
-    working = model.classify
+    working = model.triage
 
     def outage(email):
         raise ModelError("bad key")
 
-    model.classify = outage
+    model.triage = outage
     for _ in range(MAX_RUNS + 2):
         with pytest.raises(ModelError):
             service.process_inbox()
     assert log.recent() == []
 
-    model.classify = working
+    model.triage = working
     assert [r.status for r in service.process_inbox()] == [Status.DRAFTED] * 2
 
 
@@ -135,3 +138,65 @@ def test_outage_keeps_the_count_of_earlier_failures(make_service, log):
     assert log.claim(email)
     log.release(email)
     assert log.counts()["failed"] == 1
+
+
+def test_complaint_is_researched(make_service):
+    model = FakeModel(Category.COMPLAINT)
+    [result] = make_service(model, FakeMailbox([make_email()])).process_inbox()
+    assert model.writes[0]["facts"]
+    assert result.status is Status.DRAFTED
+
+
+def test_risky_email_goes_to_a_person_with_a_suggestion(make_service):
+    mailbox = FakeMailbox([make_email()])
+    [result] = make_service(FakeModel(Category.COMPLAINT, risk=Risk.SAFETY), mailbox).process_inbox()
+    assert result.status is Status.NEEDS_HUMAN
+    assert "injury or safety" in result.reason
+    assert result.draft and not mailbox.drafts
+
+
+def test_question_without_an_answer_goes_to_a_person(make_service):
+    mailbox = FakeMailbox([make_email()])
+    [result] = make_service(FakeModel(unanswered=["Is it nut free?"]), mailbox).process_inbox()
+    assert result.status is Status.NEEDS_HUMAN
+    assert "Is it nut free?" in result.reason
+    assert not mailbox.drafts
+
+
+def test_feedback_is_not_held_back_by_open_questions(make_service):
+    model = FakeModel(Category.FEEDBACK, unanswered=["Will you sell a smaller pan?"])
+    [result] = make_service(model, FakeMailbox([make_email()])).process_inbox()
+    assert result.status is Status.DRAFTED
+
+
+def test_only_real_facts_can_be_cited(make_service, log):
+    [result] = make_service(FakeModel(), FakeMailbox([make_email()])).process_inbox()
+    assert len(result.sources) == 1  # the model also cited fact 99, which does not exist
+    assert log.recent()[0].sources == result.sources
+
+
+def test_older_log_is_upgraded(tmp_path):
+    path = tmp_path / "old.db"
+    EmailLog(path).claim(make_email())
+    with sqlite3.connect(path) as db:
+        db.execute("ALTER TABLE emails DROP COLUMN sources")
+    assert EmailLog(path).recent()[0].sources == []
+
+
+@pytest.mark.parametrize("note", ["(see fact 1)", "(fact 2)", "(Fact [1])", "(facts 1 and 2)", "[3]", "[Fact 6]"])
+def test_fact_numbers_are_removed(note):
+    assert FACT_NOTE.sub("", f"It costs £32 {note}.") == "It costs £32."
+
+
+@pytest.mark.parametrize("text", ["It costs £8 (3 days).", "In fact, 20 is enough.", "Order JP-1001 (two mugs)."])
+def test_ordinary_text_is_left_alone(text):
+    assert FACT_NOTE.sub("", text) == text
+
+
+def test_draft_that_still_mentions_a_fact_number_is_rewritten(make_service):
+    email = make_email(body="as fact 2 says")  # the fake model repeats the body in its reply
+    model, mailbox = FakeModel(), FakeMailbox([email])
+    [result] = make_service(model, mailbox).process_inbox()
+    assert "fact numbers" in model.writes[1]["feedback"]
+    assert result.status is Status.NEEDS_HUMAN
+    assert not mailbox.drafts
