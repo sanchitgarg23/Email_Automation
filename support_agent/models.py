@@ -34,8 +34,24 @@ class Status(StrEnum):
     FAILED = "failed"
 
 
-class Classification(BaseModel):
+class Risk(StrEnum):
+    """Why a person should handle an email. The value is shown to staff."""
+
+    NONE = "none"
+    MONEY = "refund, replacement or compensation"
+    PROBLEM = "faulty, wrong or missing order"
+    IGNORED = "earlier request not dealt with"
+    SAFETY = "injury or safety"
+    LEGAL = "legal, privacy or regulator"
+    PAYMENT = "payment error or possible fraud"
+    ANGER = "very angry or asking for a manager"
+    ACCOUNT = "needs an account or technical check"
+    MANIPULATION = "tries to instruct or trick the agent"
+
+
+class Triage(BaseModel):
     category: Category = Field(description="The single best category for the email")
+    risk: Risk = Field(description="The main reason a person must handle this email, or none")
 
 
 class SearchPlan(BaseModel):
@@ -46,6 +62,10 @@ class SearchPlan(BaseModel):
 
 class Reply(BaseModel):
     text: str = Field(min_length=1, description="The complete reply, including greeting and sign-off")
+    sources: list[int] = Field(description="Numbers of the known facts the reply relies on. Empty if none.")
+    unanswered: list[str] = Field(
+        description="Each customer question that the known facts do not answer. Empty if all are answered."
+    )
 
 
 class Review(BaseModel):
@@ -63,6 +83,7 @@ class Result(BaseModel):
     category: Category | None = None
     reason: str = ""
     draft: str = ""
+    sources: list[str] = []
     draft_id: str = ""
 
 

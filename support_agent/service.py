@@ -23,7 +23,7 @@ class SupportService:
         self._mailbox = mailbox
         self._log = log
         self._graph = build_graph(model, knowledge, mailbox, settings.max_drafts, settings.search_results)
-        # The longest path is screen, classify, research, every write and review, then the ending.
+        # The longest path is screen, triage, research, every write and review, then the ending.
         self._config = {"recursion_limit": 2 * settings.max_drafts + 10}
 
     def process_inbox(self, on_step: StepCallback | None = None) -> list[Result]:
@@ -56,6 +56,7 @@ class SupportService:
             category=state.get("category"),
             reason=state.get("reason", ""),
             draft=state.get("draft", ""),
+            sources=state.get("sources", []),
             draft_id=state.get("draft_id", ""),
         )
         self._log.finish(result)

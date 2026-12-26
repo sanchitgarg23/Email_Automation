@@ -1,0 +1,4 @@
+[server]
+# This app is meant to be public. It has no Gmail access and stores nothing visitors type.
+address = "0.0.0.0"
+maxUploadSize = 1

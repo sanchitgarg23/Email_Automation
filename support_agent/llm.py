@@ -9,7 +9,7 @@ from pydantic import BaseModel
 
 from . import prompts
 from .config import Settings
-from .models import Category, Classification, IncomingEmail, ModelError, Reply, Review, SearchPlan
+from .models import Category, IncomingEmail, ModelError, Reply, Review, SearchPlan, Triage
 
 # Problems with the account or service. They would hit every email, not just this one.
 SERVICE_ERRORS = {
@@ -25,13 +25,13 @@ T = TypeVar("T", bound=BaseModel)
 
 
 class SupportModel(Protocol):
-    def classify(self, email: IncomingEmail) -> Category: ...
+    def triage(self, email: IncomingEmail) -> Triage: ...
 
     def plan_search(self, email: IncomingEmail) -> list[str]: ...
 
     def write(
         self, email: IncomingEmail, category: Category, facts: list[str], previous: str, feedback: str
-    ) -> str: ...
+    ) -> Reply: ...
 
     def review(self, email: IncomingEmail, facts: list[str], draft: str) -> Review: ...
 
@@ -45,7 +45,8 @@ def _email(email: IncomingEmail) -> str:
 
 
 def _facts(facts: list[str]) -> str:
-    return _section("Known facts", "\n\n".join(facts) or "None found.")
+    numbered = [f"[{number}] {fact}" for number, fact in enumerate(facts, 1)]
+    return _section("Known facts", "\n\n".join(numbered) or "None found.")
 
 
 class GroqSupportModel:
@@ -75,8 +76,8 @@ class GroqSupportModel:
             raise ModelError(message) from error
         return parser.invoke(answer)
 
-    def classify(self, email):
-        return self._ask(prompts.CLASSIFY, _email(email), Classification).category
+    def triage(self, email):
+        return self._ask(prompts.TRIAGE, _email(email), Triage)
 
     def plan_search(self, email):
         return self._ask(prompts.PLAN_SEARCH, _email(email), SearchPlan).questions
@@ -85,7 +86,7 @@ class GroqSupportModel:
         parts = [_section("Category", category.value), _facts(facts), _email(email)]
         if feedback:
             parts += [_section("Your previous draft", previous), _section("Reviewer feedback", feedback)]
-        return self._ask(prompts.WRITE, "\n\n".join(parts), Reply).text
+        return self._ask(prompts.WRITE, "\n\n".join(parts), Reply)
 
     def review(self, email, facts, draft):
         content = "\n\n".join([_facts(facts), _email(email), _section("Draft reply", draft)])

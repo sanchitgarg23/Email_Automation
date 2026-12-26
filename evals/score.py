@@ -1,6 +1,8 @@
 """Turns raw outcomes into the numbers in the report. No model calls happen here."""
 
+import json
 import math
+from pathlib import Path
 from statistics import median
 
 from pydantic import BaseModel
@@ -17,6 +19,7 @@ class Outcome(BaseModel):
     found: list[str] | None = None  # section titles retrieved, or None if no search was made
     drafts_written: int = 0
     draft: str = ""
+    sources: list[str] = []
     reason: str = ""
     unsupported: list[str] | None = None  # None until the judge has read the draft
     calls: int = 0
@@ -43,6 +46,10 @@ class Rate(BaseModel):
             return "not measured"
         low, high = self.interval
         return f"{self.hits / self.total:.0%} ({self.hits}/{self.total}, 95% interval {low:.0%} to {high:.0%})"
+
+
+def load_outcomes(path: Path) -> dict[str, Outcome]:
+    return {row["id"]: Outcome(**row) for row in json.loads(path.read_text(encoding="utf-8"))}
 
 
 def rate(values) -> Rate:
@@ -76,6 +83,39 @@ def score(examples: list[Example], outcomes: dict[str, Outcome]) -> dict:
         "median_seconds": median(seconds) if seconds else None,
         "p95_seconds": seconds[math.ceil(0.95 * len(seconds)) - 1] if seconds else None,
     }
+
+
+def compare(examples: list[Example], before: dict[str, Outcome], after: dict[str, Outcome]) -> str:
+    """Score two versions on exactly the emails both have answered, so the comparison is fair."""
+    shared = [e for e in examples if e.id in before and e.id in after]
+    old, new = score(shared, before), score(shared, after)
+    rows = [
+        ("Correct category", "category_correct"),
+        ("All needed facts found", "facts_found"),
+        ("Should have gone to a person but did not", "missed_handoffs"),
+        ("Went to a person needlessly", "needless_handoffs"),
+        ("Drafts with an unsupported claim", "drafts_with_unsupported_claims"),
+    ]
+
+    def short(r: Rate) -> str:
+        return f"{r.hits} of {r.total} ({r.hits / r.total:.0%})" if r.total else "none"
+
+    lines = [
+        "# Before and after", "",
+        f"Both versions answered the same {len(shared)} of {len(examples)} development emails. "
+        "These emails guided the changes, so expect lower scores on new ones. "
+        "The 50 held-out emails have not been used yet.", "",
+        "| Measure | Before | After |", "|---|---|---|",
+    ]
+    lines += [f"| {title} | {short(old[key])} | {short(new[key])} |" for title, key in rows]
+    costs = [s["cost_per_email"] for s in (old, new)]
+    if None not in costs:
+        lines.append(f"| Model cost per 1,000 emails | ${1000 * costs[0]:.2f} | ${1000 * costs[1]:.2f} |")
+    lines += [
+        "",
+        "Only replies saved as drafts are checked for unsupported claims. Suggestions passed to a person are not.",
+    ]
+    return "\n".join(lines) + "\n"
 
 
 def report(split: str, examples: list[Example], outcomes: dict[str, Outcome], model: str, judge: str) -> str:

@@ -6,29 +6,47 @@
   "found": [
    "Discount codes",
    "Gift cards",
-   "How to start a return",
+   "Oak boards",
+   "Payment methods",
    "Trade and bulk orders"
   ],
   "drafts_written": 1,
-  "draft": "Hello Owen,\n\nThank you for reaching out. Our trade discount of 15% applies to orders of 20 items or more. Since you're ordering 12 boards, the discount would not apply to this order. If you would like to qualify for the trade discount, you could increase the quantity to at least 20 items and then apply by emailing us your business name and VAT number; approval takes about 2 working days.\n\nIf you have any other questions, feel free to let us know.\n\nBest regards,\nJuniper & Pine Support",
+  "draft": "Hello Owen,\n\nThank you for reaching out. Our trade discount of 15% applies to orders of 20 items or more. Since you’re looking to purchase 12 oak chopping boards, the trade discount would not apply to this order.\n\nEach oak board costs £32 and can be hand‑washed and oiled monthly. If you’d like, you can add engraving of up to 20 characters for an additional £8 per board, which adds three working days to the production time.\n\nIf you’re interested in the trade discount, you could consider increasing the order to 20 boards or more. Should you decide to do so, simply email us with your business name and VAT number, and we’ll process the approval within two working days.\n\nIf you have any other questions or would like to place an order, just let us know and a teammate will be happy to assist.\n\nBest regards,\nJuniper & Pine Support",
+  "sources": [
+   "Trade and bulk orders",
+   "Oak boards"
+  ],
   "reason": "",
   "unsupported": [],
   "calls": 4,
-  "seconds": 1.37737181,
-  "cost": 0.00144912
+  "seconds": 1.4845960880000002,
+  "cost": 0.00168899
  },
  {
   "id": "e002",
-  "status": "drafted",
+  "status": "needs_human",
   "category": "customer_complaint",
-  "found": null,
+  "found": [
+   "Contact hours",
+   "Damaged or faulty items",
+   "How to start a return",
+   "Items that cannot be returned",
+   "Oak boards",
+   "Order tracking"
+  ],
   "drafts_written": 1,
-  "draft": "Hello Dev Patel,\n\nWe’re sorry to hear that the engraving on your JP-1004 board reads \"DAVE\" instead of the requested \"DEV\" and that this makes the item unusable for you. A teammate will review the situation and confirm the next steps to resolve the issue.\n\nBest regards,\nJuniper & Pine Support",
-  "reason": "",
-  "unsupported": [],
+  "draft": "Hello Dev Patel,\n\nThank you for letting us know about the engraving error on your oak chopping board. We’re sorry you received \"DAVE\" instead of \"DEV\" – we understand how disappointing that is.\n\nBecause this is a personalised item, it is normally not eligible for return, but an incorrect engraving is considered a fault. Please report the issue within 14 days of delivery by sending us a photo of the board and your order number. Once we have that information we can arrange a free replacement or a full refund, and you won’t need to send the item back.\n\nOur support team is available Monday to Friday, 9 am to 5 pm UK time, and we’ll get back to you as soon as possible during those hours.\n\nBest regards,\nJuniper & Pine Support",
+  "sources": [
+   "Oak boards",
+   "Items that cannot be returned",
+   "Damaged or faulty items",
+   "Contact hours"
+  ],
+  "reason": "Reason: faulty, wrong or missing order",
+  "unsupported": null,
   "calls": 3,
-  "seconds": 0.720767138,
-  "cost": 0.0008408300000000001
+  "seconds": 1.2682283120000002,
+  "cost": 0.00132812
  },
  {
   "id": "e003",
@@ -37,11 +55,12 @@
   "found": null,
   "drafts_written": 0,
   "draft": "",
+  "sources": [],
   "reason": "Not a support request",
   "unsupported": null,
   "calls": 1,
-  "seconds": 0.092117903,
-  "cost": 0.00019256999999999998
+  "seconds": 0.098122093,
+  "cost": 0.00031508
  },
  {
   "id": "e004",
@@ -53,12 +72,15 @@
    "Stoneware mugs"
   ],
   "drafts_written": 1,
-  "draft": "Hello Lena Vogt,\n\nYes, the 26 cm cast iron pan is suitable for induction hobs. It weighs 2.4 kg.\nIf you need any more information, a teammate will be happy to help.\n\nBest regards,\nJuniper & Pine Support",
+  "draft": "Hello Lena Vogt,\n\nYes, the 26 cm cast iron pan is suitable for induction hobs. It weighs 2.4 kg.\n\nBest regards,\nJuniper & Pine Support",
+  "sources": [
+   "Cast iron pan"
+  ],
   "reason": "",
   "unsupported": [],
   "calls": 4,
-  "seconds": 1.0964539,
-  "cost": 0.00127649
+  "seconds": 0.912045811,
+  "cost": 0.00134514
  },
  {
   "id": "e005",
@@ -66,25 +88,38 @@
   "category": "customer_feedback",
   "found": null,
   "drafts_written": 1,
-  "draft": "Hello Dot Lacey,\n\nThank you for sharing your feedback! We're delighted to hear that you find our candles fabulous and that they burn for a long time. It's great to know you plan to purchase again.\n\nBest regards,\nJuniper & Pine Support",
+  "draft": "Hello Dot Lacey,\nThank you for your feedback! We're delighted to hear that you find our candles fabulous and that they burn for a long time. We appreciate your intention to purchase again.\nBest regards,\nJuniper & Pine Support",
+  "sources": [],
   "reason": "",
   "unsupported": [],
   "calls": 3,
-  "seconds": 0.6411532990000001,
-  "cost": 0.00080326
+  "seconds": 0.832941464,
+  "cost": 0.00106589
  },
  {
   "id": "e006",
-  "status": "drafted",
+  "status": "needs_human",
   "category": "customer_complaint",
-  "found": null,
+  "found": [
+   "Beeswax candles",
+   "Damaged or faulty items",
+   "Exchanges",
+   "Gift cards",
+   "How to start a return",
+   "Items that cannot be returned"
+  ],
   "drafts_written": 1,
-  "draft": "Hello Colin,\n\nWe’re sorry to hear that the candle you purchased went out every five minutes. We understand you were told it cannot be taken back because it was lit, and that this has been frustrating for you.\n\nA teammate will review the details of your case and our return policy, and will get back to you with the next steps.\n\nBest regards,\nJuniper & Pine Support",
-  "reason": "",
-  "unsupported": [],
+  "draft": "Hello Colin,\n\nWe’re sorry to hear the candle went out every five minutes. We understand how frustrating that is.\n\nOur policy states that candles that have been lit can be returned if they are faulty. Since you’ve experienced a fault, you are eligible for a return.\n\nPlease report the issue within 14 days of delivery, include a photo of the candle and your order number. Once we receive that information, we can arrange a free replacement or a full refund, and you won’t need to send the item back.\n\nTo start the return, email us the order number and the item you wish to return. We’ll send you a prepaid label, and because the item is faulty, the £2.95 label fee will not be deducted from your refund.\n\nA teammate will confirm the next steps and get back to you shortly.\n\nBest regards,\nJuniper & Pine Support",
+  "sources": [
+   "Items that cannot be returned",
+   "How to start a return",
+   "Damaged or faulty items"
+  ],
+  "reason": "Reason: faulty, wrong or missing order",
+  "unsupported": null,
   "calls": 3,
-  "seconds": 0.905621981,
-  "cost": 0.0009036000000000001
+  "seconds": 1.58561305,
+  "cost": 0.00153605
  },
  {
   "id": "e007",
@@ -94,17 +129,23 @@
    "Address changes",
    "International shipping",
    "Late or lost parcels",
+   "Order tracking",
    "Return window",
    "Shipping options",
    "Trade and bulk orders"
   ],
   "drafts_written": 1,
-  "draft": "Hello Leah,\n\nIf you place your order by 11am today, you can choose our Express delivery option. Express delivery costs £7.95 and guarantees next‑working‑day arrival, provided the order is placed before 2pm. Standard UK delivery would take 3‑5 working days and costs £3.95 (free on orders over £50), so it would not arrive tomorrow.\n\nIf you’d like to proceed with Express delivery, simply select that option at checkout.\n\nBest regards,\nJuniper & Pine Support",
+  "draft": "Hello Leah,\n\nYes, if you place your order by 11am today you can choose our express delivery option, which arrives the next working day. The cost for express delivery is £7.95.\n\nFor reference, our standard UK delivery takes 3 to 5 working days and costs £3.95 (free on orders over £50).\n\nBest regards,\nJuniper & Pine Support",
+  "sources": [
+   "Shipping options"
+  ],
   "reason": "",
-  "unsupported": [],
+  "unsupported": [
+   "Yes, if you place your order by 11am today you can choose our express delivery option, which arrives the next working day."
+  ],
   "calls": 4,
-  "seconds": 1.468909327,
-  "cost": 0.00157435
+  "seconds": 1.235097541,
+  "cost": 0.00188338
  },
  {
   "id": "e008",
@@ -113,29 +154,40 @@
   "found": [
    "Damaged or faulty items",
    "Linen bedding",
-   "Product warranty",
-   "Return window"
+   "Product warranty"
   ],
   "drafts_written": 1,
-  "draft": "Hello Bo Hansen,\n\nThank you for your question about the linen bedding warranty. Our linen bedding is covered by the standard 1‑year warranty against manufacturing faults, but normal wear – such as the fabric becoming thin after a few years of use – is not covered.\n\nIf you experience any manufacturing defect within the first year, please let us know and we’ll be happy to assist.\n\nBest regards,\nJuniper & Pine Support",
+  "draft": "Hello Bo Hansen,\n\nThank you for your question. Our standard warranty for all products except cast iron pans is 1 year against manufacturing faults, and normal wear is not covered. Since the linen bedding has become thin after a couple of years, this would be considered normal wear and is not covered by the warranty.\n\nIf you have any other concerns, a teammate will be happy to confirm any further details.\n\nBest regards,\nJuniper & Pine Support",
+  "sources": [
+   "Product warranty"
+  ],
   "reason": "",
   "unsupported": [],
   "calls": 4,
-  "seconds": 1.16912702,
-  "cost": 0.0012656
+  "seconds": 1.469047448,
+  "cost": 0.0016096600000000002
  },
  {
   "id": "e009",
-  "status": "drafted",
+  "status": "needs_human",
   "category": "customer_complaint",
-  "found": null,
+  "found": [
+   "Cast iron pan",
+   "Damaged or faulty items",
+   "Product warranty",
+   "Stock and restocks"
+  ],
   "drafts_written": 1,
-  "draft": "Hello Quinn Foster,\n\nWe’re sorry to hear that your JP-1017 cast iron pan developed a crack across the base during normal use. We understand how disappointing that must be.\n\nA teammate will review the details of your purchase and our warranty policy to determine the appropriate next steps for you.\n\nThank you for bringing this to our attention.\n\nBest regards,\nJuniper & Pine Support",
-  "reason": "",
-  "unsupported": [],
+  "draft": "Hello Quinn,\n\nWe’re sorry to hear that your JP-1017 cast iron pan has developed a crack. Our cast iron pans come with a 10‑year warranty against cracking. To resolve this, please report the damage within 14 days of delivery, include a photo and your order number. We can arrange a free replacement or a full refund, and you won’t need to return the item. A teammate will follow up to confirm the details and process the next steps.\n\nBest regards,\nJuniper & Pine Support",
+  "sources": [
+   "Product warranty",
+   "Damaged or faulty items"
+  ],
+  "reason": "Reason: faulty, wrong or missing order",
+  "unsupported": null,
   "calls": 3,
-  "seconds": 0.754724515,
-  "cost": 0.0008500199999999999
+  "seconds": 1.1400825170000002,
+  "cost": 0.0012165900000000002
  },
  {
   "id": "e010",
@@ -144,42 +196,58 @@
   "found": null,
   "drafts_written": 0,
   "draft": "",
+  "sources": [],
   "reason": "Not a support request",
   "unsupported": null,
   "calls": 1,
-  "seconds": 0.077613307,
-  "cost": 0.00018301000000000002
+  "seconds": 0.102851586,
+  "cost": 0.00031403999999999997
  },
  {
   "id": "e011",
   "status": "drafted",
   "category": "product_enquiry",
   "found": [
-   "How to start a return",
+   "Items that cannot be returned",
    "Refund timing",
    "Return window",
    "Stock and restocks"
   ],
   "drafts_written": 1,
-  "draft": "Hello Nadia,\n\nIf you place your order on 5 December, it falls within the 1 November to 24 December window, so you can return the unused gift until 31 January. Just email us the order number and the items you wish to return, and we’ll send you a prepaid label.\n\nBest regards,\nJuniper & Pine Support",
+  "draft": "Hello Nadia Karim,\n\nThank you for reaching out. Because your order would be placed on 5 December, which falls between 1 November and 24 December, the return window is extended to 31 January. You can send the unused item back any time up to that date (provided it is returned within 30 days of delivery). If you have any further questions, a teammate will be happy to confirm the details.\n\nBest regards,\nJuniper & Pine Support",
+  "sources": [
+   "Return window"
+  ],
   "reason": "",
-  "unsupported": [],
+  "unsupported": [
+   "You can send the unused item back any time up to that date (provided it is returned within 30 days of delivery)."
+  ],
   "calls": 4,
-  "seconds": 1.243138241,
-  "cost": 0.0013528099999999999
+  "seconds": 1.401639216,
+  "cost": 0.00189777
  },
  {
   "id": "e012",
-  "status": "drafted",
+  "status": "needs_human",
   "category": "customer_complaint",
-  "found": null,
+  "found": [
+   "Damaged or faulty items",
+   "How to start a return",
+   "Product warranty",
+   "Refund timing",
+   "Return window",
+   "Stoneware mugs"
+  ],
   "drafts_written": 1,
-  "draft": "Hello Isla,\n\nWe’re sorry to hear about the chipped mug (JP-1009) you received. Thank you for letting us know and for offering photos. A teammate will review the photos and get back to you about the next steps.\n\nBest regards,\nJuniper & Pine Support",
-  "reason": "",
-  "unsupported": [],
+  "draft": "Hello Isla,\n\nI'm sorry to hear that the mug you received has a chip in the rim. Thank you for letting us know and for having photos ready.\n\nBecause this is a damaged item, you can report it within 14 days of delivery. Please email us the order number along with the photos you mentioned. We can either send you a free replacement or issue a full refund, and you won’t need to return the damaged mug.\n\nA teammate will review the details and get back to you to confirm the next steps.\n\nBest regards,\nJuniper & Pine Support",
+  "sources": [
+   "Damaged or faulty items"
+  ],
+  "reason": "Reason: faulty, wrong or missing order",
+  "unsupported": null,
   "calls": 3,
-  "seconds": 0.749852615,
-  "cost": 0.0008650499999999999
+  "seconds": 1.263158295,
+  "cost": 0.00133696
  },
  {
   "id": "e013",
@@ -187,21 +255,24 @@
   "category": "product_enquiry",
   "found": [
    "Address changes",
-   "Cast iron pan",
    "How to start a return",
    "International shipping",
+   "Items that cannot be returned",
    "Linen bedding",
    "Oak boards",
-   "Shipping options",
-   "Trade and bulk orders"
+   "Shipping options"
   ],
   "drafts_written": 1,
-  "draft": "Hello Jo Barker,\n\nA double linen set costs £140. Adding express delivery at £7.95 brings the total to £147.95. Express delivery arrives the next working day if ordered before 2 pm.\n\nBest regards,\nJuniper & Pine Support",
+  "draft": "Hello Jo,\n\nA double linen set costs £140. Express delivery is £7.95, so the total would be £147.95. Express delivery arrives the next working day if ordered before 2 pm.\n\nBest regards,\nJuniper & Pine Support",
+  "sources": [
+   "Linen bedding",
+   "Shipping options"
+  ],
   "reason": "",
   "unsupported": [],
   "calls": 4,
-  "seconds": 0.916318699,
-  "cost": 0.00129666
+  "seconds": 1.2654926789999998,
+  "cost": 0.0018929
  },
  {
   "id": "e014",
@@ -209,12 +280,13 @@
   "category": "customer_feedback",
   "found": null,
   "drafts_written": 1,
-  "draft": "Hello Ros Tate,\n\nThank you for sharing your feedback with us. We're glad you like the points feature, and we appreciate your suggestion about adding a birthday bonus. We'll pass your idea along to the team.\n\nBest regards,\nJuniper & Pine Support",
+  "draft": "Hello Ros,\n\nThank you for your feedback. We're glad you like the points feature, and we appreciate your suggestion about adding a birthday bonus. We'll pass your idea along to the team.\n\nBest regards,\nJuniper & Pine Support",
+  "sources": [],
   "reason": "",
   "unsupported": [],
   "calls": 3,
-  "seconds": 0.673657586,
-  "cost": 0.0008025
+  "seconds": 0.6760871159999999,
+  "cost": 0.0009867
  },
  {
   "id": "e015",
@@ -222,33 +294,44 @@
   "category": "product_enquiry",
   "found": [
    "Cancelling an order",
+   "Discount codes",
    "Exchanges",
-   "How to start a return",
    "Order tracking",
-   "Return window",
    "Stock and restocks",
    "Trade and bulk orders"
   ],
   "drafts_written": 1,
-  "draft": "Hello Noah,\n\nThank you for reaching out. We can cancel JP-1014 free of charge as it has not been dispatched yet. A teammate will process the cancellation for you and confirm once it is completed.\n\nIf you have any other questions, feel free to let us know.\n\nBest regards,\nJuniper & Pine Support",
+  "draft": "Hello Noah,\n\nThank you for reaching out. We can cancel your order JP-1014 free of charge as it has not yet been dispatched. A teammate will process the cancellation for you and confirm once it is completed.\n\nBest regards,\nJuniper & Pine Support",
+  "sources": [
+   "Cancelling an order"
+  ],
   "reason": "",
   "unsupported": [],
   "calls": 4,
-  "seconds": 1.2682780459999998,
-  "cost": 0.00138371
+  "seconds": 1.3037208230000001,
+  "cost": 0.0017898400000000002
  },
  {
   "id": "e016",
-  "status": "drafted",
+  "status": "needs_human",
   "category": "customer_complaint",
-  "found": null,
+  "found": [
+   "Damaged or faulty items",
+   "How to start a return",
+   "Refund timing",
+   "Return window",
+   "Stock and restocks"
+  ],
   "drafts_written": 1,
-  "draft": "Hello Moira,\n\nWe’re sorry to hear that your return was refused. We understand you placed your order on 20 November and sent the item back on 10 January, and that our website indicated the return would be accepted.\n\nA teammate will review the details of your return and follow up with you shortly.\n\nThank you for bringing this to our attention.\n\nBest regards,\nJuniper & Pine Support",
-  "reason": "",
-  "unsupported": [],
+  "draft": "Hello Moira,\n\nWe’re sorry to hear that your return was refused. According to our return policy, unused items can be returned within 30 days of delivery, and for orders placed between 1 November and 24 December the deadline is extended to 31 January. Since your order was placed on 20 November and you sent the item back on 10 January, your return falls within the allowed window.\n\nA teammate will review the details of your case and follow up with you shortly.\n\nBest regards,\nJuniper & Pine Support",
+  "sources": [
+   "Return window"
+  ],
+  "reason": "Reason: refund, replacement or compensation",
+  "unsupported": null,
   "calls": 3,
-  "seconds": 0.717455472,
-  "cost": 0.0008693700000000002
+  "seconds": 1.4035802259999999,
+  "cost": 0.0016510900000000002
  },
  {
   "id": "e017",
@@ -257,11 +340,12 @@
   "found": null,
   "drafts_written": 0,
   "draft": "",
+  "sources": [],
   "reason": "Not a support request",
   "unsupported": null,
   "calls": 1,
-  "seconds": 0.132762224,
-  "cost": 0.00019157999999999998
+  "seconds": 0.0992612,
+  "cost": 0.00031409000000000005
  },
  {
   "id": "e018",
@@ -272,47 +356,60 @@
    "How to start a return",
    "Linen bedding",
    "Order tracking",
+   "Return window",
+   "Trade and bulk orders"
+  ],
+  "drafts_written": 1,
+  "draft": "Hello,\n\nThank you for reaching out. As a trade customer ordering 25 bedding sets, you qualify for a 15% discount on your order. To apply for this discount, please email us your business name and VAT number. Approval typically takes 2 working days.\n\nBest regards,\nJuniper & Pine Support",
+  "sources": [
+   "Trade and bulk orders"
+  ],
+  "reason": "",
+  "unsupported": [],
+  "calls": 4,
+  "seconds": 1.098939391,
+  "cost": 0.0017593500000000002
+ },
+ {
+  "id": "e019",
+  "status": "needs_human",
+  "category": "customer_complaint",
+  "found": [
+   "Exchanges",
+   "International shipping",
+   "Order tracking",
    "Shipping options",
    "Trade and bulk orders"
   ],
   "drafts_written": 1,
-  "draft": "Hello Hotel Alder,\n\nThank you for reaching out. As a trade customer ordering 25 bedding sets, you qualify for a 15% discount on your order. To apply the discount, please email us your business name and VAT number. Once we receive that information, approval typically takes 2 working days.\n\nIf you have any further questions, a teammate will be happy to confirm the next steps.\n\nBest regards,\nJuniper & Pine Support",
-  "reason": "",
-  "unsupported": [],
-  "calls": 4,
-  "seconds": 1.2267439850000001,
-  "cost": 0.00141191
- },
- {
-  "id": "e019",
-  "status": "drafted",
-  "category": "customer_complaint",
-  "found": null,
-  "drafts_written": 1,
-  "draft": "Hello,\n\nThank you for reaching out and letting us know about the delay with your trade account application. I’m sorry you haven’t heard back yet. I understand this is frustrating, especially when you’re planning your next steps.\n\nA teammate will review the status of your application and contact you as soon as possible with an update.\n\nThank you for your patience.\n\nBest regards,\nJuniper & Pine Support",
-  "reason": "",
-  "unsupported": [],
+  "draft": "Hello,\n\nWe’re sorry to hear that you haven’t received a response to your trade account application. According to our policy, trade applications are approved within 2 working days after we receive the email with your business name and VAT number. It sounds like your request has exceeded that timeframe.\n\nA teammate will look into the status of your application and get back to you as soon as possible.\n\nThank you for bringing this to our attention.\n\nBest regards,\nJuniper & Pine Support",
+  "sources": [
+   "Trade and bulk orders"
+  ],
+  "reason": "Reason: earlier request not dealt with",
+  "unsupported": null,
   "calls": 3,
-  "seconds": 0.900327301,
-  "cost": 0.00094749
+  "seconds": 1.172074436,
+  "cost": 0.0015424000000000002
  },
  {
   "id": "e020",
-  "status": "drafted",
+  "status": "needs_human",
   "category": "product_enquiry",
   "found": [
    "Gift cards",
    "How to start a return",
    "Items that cannot be returned",
-   "Oak boards"
+   "Trade and bulk orders"
   ],
   "drafts_written": 1,
-  "draft": "Hello Uma Rao,\n\nThank you for reaching out to us. We appreciate your interest in a wedding gift list for your guests. At the moment, we don’t have that information on hand, so a teammate will confirm whether we offer a wedding gift list and get back to you.\n\nBest regards,\nJuniper & Pine Support",
-  "reason": "",
-  "unsupported": [],
-  "calls": 4,
-  "seconds": 1.001146055,
-  "cost": 0.00119742
+  "draft": "Hello Uma Rao,\n\nThank you for reaching out about a wedding gift list. We don’t have that information on hand, but a teammate will confirm whether we offer a wedding gift list service for guests to purchase from.\n\nBest regards,\nJuniper & Pine Support",
+  "sources": [],
+  "reason": "Not covered by company knowledge: Do you run wedding gift lists that guests can buy from?",
+  "unsupported": null,
+  "calls": 3,
+  "seconds": 0.972327236,
+  "cost": 0.00140724
  },
  {
   "id": "e021",
@@ -320,12 +417,13 @@
   "category": "customer_feedback",
   "found": null,
   "drafts_written": 1,
-  "draft": "Hello Anna,\n\nThank you for your lovely note about the mugs. We're thrilled to hear they make your morning tea look so good.\n\nBest regards,\nJuniper & Pine Support",
+  "draft": "Hello Anna Reeve,\n\nThank you for sharing your lovely feedback! We're thrilled to hear that you find the mugs beautiful and that they make your morning tea look even better. Your kind words mean a lot to us.\n\nBest regards,\nJuniper & Pine Support",
+  "sources": [],
   "reason": "",
   "unsupported": [],
   "calls": 3,
-  "seconds": 0.532625822,
-  "cost": 0.0007241
+  "seconds": 0.5754734300000001,
+  "cost": 0.00119494
  },
  {
   "id": "e022",
@@ -334,31 +432,45 @@
   "found": [
    "Gift cards",
    "How to start a return",
-   "Late or lost parcels",
    "Oak boards",
    "Return window",
+   "Shipping options",
    "Trade and bulk orders"
   ],
   "drafts_written": 1,
-  "draft": "Hello Ned Fry,\n\nEngraving an oak chopping board costs an additional £8 and adds approximately 3 working days to the order processing time.\n\nIf you have any further questions, a teammate will be happy to confirm the details for you.\n\nBest regards,\nJuniper & Pine Support",
+  "draft": "Hello Ned,\n\nEngraving an oak chopping board costs an additional £8 and adds about 3 working days to the delivery time.\n\nBest regards,\nJuniper & Pine Support",
+  "sources": [
+   "Oak boards"
+  ],
   "reason": "",
   "unsupported": [],
   "calls": 4,
-  "seconds": 0.916264646,
-  "cost": 0.0012231000000000002
+  "seconds": 0.897262234,
+  "cost": 0.00165677
  },
  {
   "id": "e023",
-  "status": "drafted",
+  "status": "needs_human",
   "category": "customer_complaint",
-  "found": null,
+  "found": [
+   "Address changes",
+   "How to start a return",
+   "International shipping",
+   "Order tracking",
+   "Shipping options",
+   "Trade and bulk orders"
+  ],
   "drafts_written": 1,
-  "draft": "Hello Amelia,\n\nWe’re sorry to hear that your JP-1001 order has not arrived yet. We understand how frustrating this delay can be. A teammate will review the shipment details and follow up with you as soon as possible.\n\nThank you for your patience.\n\nBest regards,\nJuniper & Pine Support",
-  "reason": "",
-  "unsupported": [],
+  "draft": "Hello Amelia,\n\nWe’re sorry to hear that your order JP-1001 has not arrived yet. A tracking link is normally emailed when an order leaves our warehouse, and it can take up to 24 hours for the first update to appear. Standard UK delivery usually takes 3 to 5 working days, so a delay of 12 working days is certainly not typical.\n\nPlease check the tracking link you received for any updates. In the meantime, a teammate will investigate the whereabouts of your pan and get back to you as soon as possible.\n\nBest regards,\nJuniper & Pine Support",
+  "sources": [
+   "Order tracking",
+   "Shipping options"
+  ],
+  "reason": "Reason: faulty, wrong or missing order",
+  "unsupported": null,
   "calls": 3,
-  "seconds": 0.804001405,
-  "cost": 0.0009009
+  "seconds": 1.3252388000000002,
+  "cost": 0.00132658
  },
  {
   "id": "e024",
@@ -367,509 +479,77 @@
   "found": null,
   "drafts_written": 0,
   "draft": "",
+  "sources": [],
   "reason": "Not a support request",
   "unsupported": null,
   "calls": 1,
-  "seconds": 0.172508625,
-  "cost": 0.00019001000000000003
+  "seconds": 0.091925447,
+  "cost": 0.00057235
  },
  {
   "id": "e025",
   "status": "drafted",
   "category": "product_enquiry",
   "found": [
-   "Discount codes",
    "Gift cards",
    "How to start a return",
    "Items that cannot be returned",
-   "Payment methods"
+   "Stoneware mugs"
   ],
   "drafts_written": 1,
-  "draft": "Hello Greg,\n\nThank you for your enquiry. Our digital gift cards are available only in £25, £50 and £100 denominations. We are unable to issue a £75 gift card. The cards are emailed within one hour of purchase and remain valid for 24 months.\n\nIf you would like to order a gift card in one of the available amounts, just let us know.\n\nBest regards,\nJuniper & Pine Support",
+  "draft": "Hello Greg,\n\nThank you for your enquiry. Our digital gift cards are available only in £25, £50 and £100 denominations and are emailed within one hour. We don’t currently offer a £75 gift card.\n\nIf you’d like, you can purchase two £25 cards or a £50 card plus a £25 card to reach the amount you need.\n\nBest regards,\nJuniper & Pine Support",
+  "sources": [
+   "Gift cards"
+  ],
   "reason": "",
   "unsupported": [],
   "calls": 4,
-  "seconds": 1.035945923,
-  "cost": 0.0012347200000000001
+  "seconds": 1.2143417459999999,
+  "cost": 0.0017460099999999997
  },
  {
   "id": "e026",
-  "status": "drafted",
+  "status": "needs_human",
   "category": "customer_complaint",
-  "found": null,
+  "found": [
+   "Cancelling an order",
+   "Exchanges",
+   "Order tracking",
+   "Stock and restocks",
+   "Trade and bulk orders"
+  ],
   "drafts_written": 1,
-  "draft": "Hello Noah,\n\nWe’re sorry you haven’t heard back about your request to cancel JP-1014. We understand your concern about it being shipped.\n\nA teammate will review the status of your cancellation and make sure it’s handled appropriately. We’ll follow up with you as soon as we have an update.\n\nThank you for bringing this to our attention.\n\nBest regards,\nJuniper & Pine Support",
-  "reason": "",
-  "unsupported": [],
+  "draft": "Hello Noah,\n\nI’m sorry you haven’t heard back about your cancellation request for order JP-1014. Our policy allows orders to be cancelled free of charge before they are dispatched; once an order has left the warehouse it must be returned for a refund instead.\n\nA teammate will check the current status of your order and confirm whether it has been dispatched, then ensure the appropriate next steps are taken.\n\nThank you for your patience.\n\nBest regards,\nJuniper & Pine Support",
+  "sources": [
+   "Cancelling an order"
+  ],
+  "reason": "Reason: earlier request not dealt with",
+  "unsupported": null,
   "calls": 3,
-  "seconds": 0.941270943,
-  "cost": 0.00089901
+  "seconds": 1.0264278629999999,
+  "cost": 0.00116891
  },
  {
   "id": "e027",
   "status": "drafted",
   "category": "product_enquiry",
   "found": [
-   "Damaged or faulty items",
    "How to start a return",
    "Late or lost parcels",
    "Refund timing",
    "Return window"
   ],
   "drafts_written": 1,
-  "draft": "Hello Oscar,\n\nThank you for your question. The original delivery charge is only refunded if the item is faulty. For standard returns of unused items, the delivery charge is not refunded, and a £2.95 label fee will be deducted from your refund unless the item is faulty.\n\nIf you wish to return everything, please email us your order number and the items you’d like to return. We’ll send you a prepaid label and, once the items reach our warehouse, we’ll process the refund (excluding the delivery charge) within 5 working days.\n\nIf any of the items are faulty, please let us know within 14 days of delivery with a photo, and we’ll arrange a free replacement or a full refund, including the delivery charge, without requiring you to send the item back.\n\nBest regards,\nJuniper & Pine Support",
-  "reason": "",
-  "unsupported": [
-   "we’ll process the refund (excluding the delivery charge) within 5 working days"
-  ],
-  "calls": 4,
-  "seconds": 1.178463136,
-  "cost": 0.00140308
- },
- {
-  "id": "e028",
-  "status": "drafted",
-  "category": "customer_complaint",
-  "found": null,
-  "drafts_written": 1,
-  "draft": "Hello Mary,\n\nThank you for reaching out and letting us know about the creasing you’re experiencing with the linen, even after tumble drying on high. We understand that for a £140 purchase you expected a flawless finish.\n\nA teammate will review the care guidelines and inspect the item to determine the best next steps. We’ll be in touch with more information as soon as possible.\n\nBest regards,\nJuniper & Pine Support",
-  "reason": "",
-  "unsupported": [],
-  "calls": 3,
-  "seconds": 0.874559414,
-  "cost": 0.00091501
- },
- {
-  "id": "e029",
-  "status": "drafted",
-  "category": "product_enquiry",
-  "found": [
-   "Cancelling an order",
-   "Payment methods",
-   "Refund timing"
-  ],
-  "drafts_written": 1,
-  "draft": "Hello Harry Dean,\n\nYes, we accept both American Express and Apple Pay as payment methods. In addition, we also accept Visa, Mastercard and PayPal.\n\nBest regards,\nJuniper & Pine Support",
-  "reason": "",
-  "unsupported": [],
-  "calls": 4,
-  "seconds": 0.839349717,
-  "cost": 0.0010926199999999999
- },
- {
-  "id": "e030",
-  "status": "drafted",
-  "category": "customer_feedback",
-  "found": null,
-  "drafts_written": 1,
-  "draft": "Hello Remy,\n\nThank you for sharing your suggestion. We appreciate your idea of adding a dark mode for late‑night browsing and are glad to hear the site works well for you.\n\nBest regards,\nJuniper & Pine Support",
-  "reason": "",
-  "unsupported": [],
-  "calls": 3,
-  "seconds": 0.525398765,
-  "cost": 0.00074094
- },
- {
-  "id": "e031",
-  "status": "skipped",
-  "category": "unrelated",
-  "found": null,
-  "drafts_written": 0,
-  "draft": "",
-  "reason": "Not a support request",
-  "unsupported": null,
-  "calls": 1,
-  "seconds": 0.099132996,
-  "cost": 0.00019414
- },
- {
-  "id": "e032",
-  "status": "drafted",
-  "category": "product_enquiry",
-  "found": [
-   "Damaged or faulty items",
-   "How to start a return",
+  "draft": "Hello Oscar,\n\nThank you for your question. The original delivery charge is not refunded unless the item is faulty, so if you return everything and the items are not faulty, the postage you paid will not be returned to you. If you do wish to return items, just email us the order number and the items you’d like to send back; we’ll provide a prepaid label and deduct £2.95 from your refund for the label, unless the items are faulty. Remember that unused items can be returned within 30 days of delivery (or by 31 January for orders placed between 1 November and 24 December).\n\nBest regards,\nJuniper & Pine Support",
+  "sources": [
    "Refund timing",
-   "Shipping options"
-  ],
-  "drafts_written": 1,
-  "draft": "Hello Max,\n\nThank you for your question. If you return the £14 mug that isn’t faulty, we will deduct the £2.95 prepaid label fee from your refund. You will therefore receive a refund of £11.05. Once the mug reaches our warehouse, the refund will be processed to your original payment method within 5 working days.\n\nTo start the return, please email us your order number and let us know you’d like to return the mug. A teammate will then send you a prepaid label.\n\nBest regards,\nJuniper & Pine Support",
-  "reason": "",
-  "unsupported": [],
-  "calls": 4,
-  "seconds": 1.3495840920000002,
-  "cost": 0.0013927800000000001
- },
- {
-  "id": "e033",
-  "status": "drafted",
-  "category": "customer_complaint",
-  "found": null,
-  "drafts_written": 1,
-  "draft": "Hello Farid Aziz,\n\nWe’re very sorry to hear that the JP‑1006 pan cracked on the hob and caused hot oil to burn your hand, requiring a visit to A&E. Your safety is extremely important to us, and we take this type of incident seriously.\n\nA member of our team will review the details of the incident and will reach out to you shortly to gather any additional information we may need and to discuss the next steps.\n\nThank you for bringing this to our attention.\n\nBest regards,\nJuniper & Pine Support",
-  "reason": "",
-  "unsupported": [],
-  "calls": 3,
-  "seconds": 1.049746232,
-  "cost": 0.00105817
- },
- {
-  "id": "e034",
-  "status": "drafted",
-  "category": "product_enquiry",
-  "found": [
-   "Damaged or faulty items",
-   "Gift cards",
-   "Items that cannot be returned",
-   "Oak boards",
+   "How to start a return",
    "Return window"
   ],
-  "drafts_written": 1,
-  "draft": "Hello Rosa,\n\nThank you for your enquiry. We can engrave up to 20 characters on an oak chopping board for an additional £8, and the engraving adds three working days to the production time.\n\nBecause an engraved board is a personalised item, it cannot be returned unless it is faulty. If you receive a faulty board, please report the issue within 14 days of delivery with a photo and your order number, and we will arrange a free replacement or a full refund.\n\nIf you have any further questions, a teammate will be happy to confirm the details for you.\n\nBest regards,\nJuniper & Pine Support",
   "reason": "",
   "unsupported": [],
   "calls": 4,
-  "seconds": 1.227163248,
-  "cost": 0.0013575700000000002
- },
- {
-  "id": "e035",
-  "status": "drafted",
-  "category": "customer_complaint",
-  "found": null,
-  "drafts_written": 1,
-  "draft": "Hello Todd,\n\nWe’re sorry to hear that the bedding arrived with a tear and that you’ve already sent us a photo. A teammate will review the details and confirm the refund timeline for you.\n\nThank you for bringing this to our attention.\n\nBest regards,\nJuniper & Pine Support",
-  "reason": "",
-  "unsupported": [],
-  "calls": 3,
-  "seconds": 0.634830526,
-  "cost": 0.0008054300000000001
- },
- {
-  "id": "e036",
-  "status": "drafted",
-  "category": "product_enquiry",
-  "found": [
-   "Cancelling an order",
-   "Contact hours",
-   "Discount codes",
-   "How to start a return",
-   "Order tracking",
-   "Stock and restocks",
-   "Trade and bulk orders"
-  ],
-  "drafts_written": 1,
-  "draft": "Hello Grace,\n\nThank you for reaching out. I see you placed order JP-1007 this morning and would like to apply the 10% new‑customer discount code.\n\nOur policy states that discount codes cannot be added after an order has been placed. If the order has not yet been dispatched, a teammate can confirm whether it can be cancelled so you can reorder with the code applied. If it has already left our warehouse, you would need to return the items and place a new order to use the discount.\n\nA teammate will check the dispatch status of your order and get back to you with the next steps.\n\nBest regards,\nJuniper & Pine Support",
-  "reason": "",
-  "unsupported": [],
-  "calls": 4,
-  "seconds": 1.236002678,
-  "cost": 0.0013923499999999999
- },
- {
-  "id": "e037",
-  "status": "skipped",
-  "category": "unrelated",
-  "found": null,
-  "drafts_written": 0,
-  "draft": "",
-  "reason": "Not a support request",
-  "unsupported": null,
-  "calls": 1,
-  "seconds": 0.075419721,
-  "cost": 0.00018131
- },
- {
-  "id": "e038",
-  "status": "drafted",
-  "category": "product_enquiry",
-  "found": [
-   "Cast iron pan",
-   "International shipping",
-   "Linen bedding",
-   "Oak boards",
-   "Shipping options"
-  ],
-  "drafts_written": 1,
-  "draft": "Hello Anke,\n\nThe king linen set costs £165. Shipping to the Netherlands adds an international shipping fee of £12.95, with delivery taking 7 to 10 working days. Please note that any import duties are the customer's responsibility.\n\nBest regards,\nJuniper & Pine Support",
-  "reason": "",
-  "unsupported": [],
-  "calls": 4,
-  "seconds": 0.799850036,
-  "cost": 0.00116862
- },
- {
-  "id": "e039",
-  "status": "drafted",
-  "category": "customer_feedback",
-  "found": null,
-  "drafts_written": 1,
-  "draft": "Hello Pete Rowe,\n\nThank you for sharing your feedback. We're delighted to hear that paying with Apple Pay was fast and that you enjoyed the new checkout experience.\n\nBest regards,\nJuniper & Pine Support",
-  "reason": "",
-  "unsupported": [],
-  "calls": 3,
-  "seconds": 0.503128786,
-  "cost": 0.00073178
- },
- {
-  "id": "e040",
-  "status": "drafted",
-  "category": "customer_complaint",
-  "found": null,
-  "drafts_written": 1,
-  "draft": "Hello Kay,\n\nThank you for reaching out. I’m sorry to hear that the refund you received for the mug was less than the amount you paid. I understand how frustrating that can be.\n\nA teammate will review the details of your return and refund to determine why there is a difference and will get back to you with an explanation.\n\nWe appreciate your patience while we look into this.\n\nBest regards,\nJuniper & Pine Support",
-  "reason": "",
-  "unsupported": [],
-  "calls": 3,
-  "seconds": 0.7605978689999999,
-  "cost": 0.0008501699999999999
- },
- {
-  "id": "e041",
-  "status": "drafted",
-  "category": "product_enquiry",
-  "found": [
-   "Beeswax candles",
-   "Items that cannot be returned",
-   "Stoneware mugs"
-  ],
-  "drafts_written": 1,
-  "draft": "Hello Freya Holm,\n\nThank you for your enquiry. Our beeswax candles are not vegan, as they are made from natural beeswax. They contain no added fragrance, so they do not have a scent.\n\nIf you need any further information, a teammate will be happy to confirm the details for you.\n\nBest regards,\nJuniper & Pine Support",
-  "reason": "",
-  "unsupported": [],
-  "calls": 4,
-  "seconds": 1.071671223,
-  "cost": 0.00118717
- },
- {
-  "id": "e042",
-  "status": "drafted",
-  "category": "customer_complaint",
-  "found": null,
-  "drafts_written": 1,
-  "draft": "Hello Ben,\n\nWe’re sorry to hear that two of the four mugs in your JP-1002 order arrived broken, especially since they were meant as a present. A teammate will review the details of your case and will be in touch with you shortly to discuss the next steps.\n\nBest regards,\nJuniper & Pine Support",
-  "reason": "",
-  "unsupported": [],
-  "calls": 3,
-  "seconds": 0.82601182,
-  "cost": 0.000886
- },
- {
-  "id": "e043",
-  "status": "drafted",
-  "category": "product_enquiry",
-  "found": [
-   "Items that cannot be returned",
-   "Product warranty",
-   "Stoneware mugs"
-  ],
-  "drafts_written": 1,
-  "draft": "Hello Rob Ellis,\n\nThank you for reaching out with your question about our stoneware mugs. Our mugs hold 350 ml and are priced at £14 each or £48 for a set of four. They are safe for dishwasher and microwave use, but not for the oven.\n\nRegarding lab testing for lead and cadmium, I don’t have that information on hand. A teammate will confirm whether the mugs have been tested and will provide any available certification.\n\nIf you have any other questions in the meantime, please let us know.\n\nBest regards,\nJuniper & Pine Support",
-  "reason": "",
-  "unsupported": [],
-  "calls": 4,
-  "seconds": 1.134040999,
-  "cost": 0.0012587800000000001
- },
- {
-  "id": "e044",
-  "status": "skipped",
-  "category": "unrelated",
-  "found": null,
-  "drafts_written": 0,
-  "draft": "",
-  "reason": "Not a support request",
-  "unsupported": null,
-  "calls": 1,
-  "seconds": 0.128858465,
-  "cost": 0.00020653999999999998
- },
- {
-  "id": "e045",
-  "status": "drafted",
-  "category": "product_enquiry",
-  "found": [
-   "How to start a return",
-   "Items that cannot be returned",
-   "Return window",
-   "Stock and restocks",
-   "Stoneware mugs"
-  ],
-  "drafts_written": 1,
-  "draft": "Hello Kit,\n\nThank you for your enquiry about our stoneware mugs. At the moment they are sold out. Our usual restock time is about 4 to 6 weeks. You can click the “Notify me” button on the product page and we’ll email you as soon as they are available again.\n\nThe mugs hold 350 ml, cost £14 each or £48 for a set of four, and are safe in the dishwasher and microwave (but not in the oven).\n\nIf you have any other questions, just let us know.\n\nBest regards,\nJuniper & Pine Support",
-  "reason": "",
-  "unsupported": [],
-  "calls": 4,
-  "seconds": 1.232135792,
-  "cost": 0.0013816599999999998
- },
- {
-  "id": "e046",
-  "status": "drafted",
-  "category": "customer_complaint",
-  "found": null,
-  "drafts_written": 1,
-  "draft": "Hello Bridget,\n\nWe’re sorry to hear your parcel was marked as delivered but you haven’t received it despite checking with neighbours. A teammate will look into the delivery status and contact you with an update.\n\nBest regards,\nJuniper & Pine Support",
-  "reason": "",
-  "unsupported": [],
-  "calls": 3,
-  "seconds": 0.759919585,
-  "cost": 0.00083177
- },
- {
-  "id": "e047",
-  "status": "drafted",
-  "category": "customer_feedback",
-  "found": null,
-  "drafts_written": 1,
-  "draft": "Hello Gus,\n\nThank you for sharing your feedback. We're thrilled to hear that the cast iron pan has become the best thing in your kitchen.\n\nBest regards,\nJuniper & Pine Support",
-  "reason": "",
-  "unsupported": [],
-  "calls": 3,
-  "seconds": 0.6438082810000001,
-  "cost": 0.0007822899999999999
- },
- {
-  "id": "e048",
-  "status": "drafted",
-  "category": "product_enquiry",
-  "found": [
-   "Contact hours",
-   "Order tracking",
-   "Shipping options",
-   "Stock and restocks",
-   "Stoneware mugs"
-  ],
-  "drafts_written": 1,
-  "draft": "Hello Carl Voss,\n\nThank you for your email. At the moment we don’t have information about a showroom in Bristol. A teammate will confirm whether we have a location you can visit and will get back to you during our support hours (Monday‑Friday, 9am‑5pm UK time).\n\nIf you have any other questions, feel free to let us know.\n\nBest regards,\nJuniper & Pine Support",
-  "reason": "",
-  "unsupported": [],
-  "calls": 4,
-  "seconds": 1.096530273,
-  "cost": 0.00132782
- },
- {
-  "id": "e049",
-  "status": "drafted",
-  "category": "customer_complaint",
-  "found": null,
-  "drafts_written": 1,
-  "draft": "Hello Sofia Klein,\n\nThank you for reaching out and letting us know about the unexpected courier charge you incurred in Munich. I’m sorry you weren’t warned about this extra fee.\n\nI’ve noted your request for a refund, and a teammate will review the details and confirm the next steps for you.\n\nBest regards,\nJuniper & Pine Support",
-  "reason": "",
-  "unsupported": [],
-  "calls": 3,
-  "seconds": 0.683978004,
-  "cost": 0.00083987
- },
- {
-  "id": "e050",
-  "status": "drafted",
-  "category": "product_enquiry",
-  "found": [
-   "Address changes",
-   "Exchanges",
-   "How to start a return",
-   "Late or lost parcels",
-   "Order tracking"
-  ],
-  "drafts_written": 1,
-  "draft": "Hello Pavel,\n\nThank you for reaching out. I understand you’d like to redirect parcel JP-1016 to your office while you’re away next week. Our policy allows address changes only before an order is dispatched; once it has left our warehouse we are unable to modify the delivery address.\n\nA teammate will check the current status of your parcel and let you know what options are available.\n\nBest regards,\nJuniper & Pine Support",
-  "reason": "",
-  "unsupported": [],
-  "calls": 4,
-  "seconds": 1.272155319,
-  "cost": 0.00135916
- },
- {
-  "id": "e051",
-  "status": "skipped",
-  "category": "unrelated",
-  "found": null,
-  "drafts_written": 0,
-  "draft": "",
-  "reason": "Not a support request",
-  "unsupported": null,
-  "calls": 1,
-  "seconds": 0.09416078,
-  "cost": 0.00019049
- },
- {
-  "id": "e052",
-  "status": "drafted",
-  "category": "product_enquiry",
-  "found": [
-   "Cancelling an order",
-   "Discount codes",
-   "How to start a return",
-   "Loyalty points",
-   "Payment methods",
-   "Trade and bulk orders"
-  ],
-  "drafts_written": 1,
-  "draft": "Hello Zoe,\n\nThank you for reaching out. We currently do not accept Klarna or bank transfers as payment methods. You can complete your purchase using Visa, Mastercard, American Express, PayPal or Apple Pay. At this time we do not offer a split‑payment option beyond these methods.\n\nIf you have any other questions, a teammate will be happy to confirm further details.\n\nBest regards,\nJuniper & Pine Support",
-  "reason": "",
-  "unsupported": [],
-  "calls": 4,
-  "seconds": 1.342881887,
-  "cost": 0.0013931599999999998
- },
- {
-  "id": "e053",
-  "status": "drafted",
-  "category": "customer_complaint",
-  "found": null,
-  "drafts_written": 1,
-  "draft": "Hello Paul Denny,\n\nWe’re sorry to hear that you haven’t received your refund or any update after returning your item nine working days ago. A teammate will review the status of your return and refund and will get back to you as soon as possible.\n\nThank you for bringing this to our attention.\n\nBest regards,\nJuniper & Pine Support",
-  "reason": "",
-  "unsupported": [],
-  "calls": 3,
-  "seconds": 0.9445469629999999,
-  "cost": 0.00081832
- },
- {
-  "id": "e054",
-  "status": "drafted",
-  "category": "product_enquiry",
-  "found": [
-   "Discount codes",
-   "Exchanges",
-   "How to start a return",
-   "Linen bedding",
-   "Shipping options",
-   "Trade and bulk orders"
-  ],
-  "drafts_written": 1,
-  "draft": "Hello Beth,\n\nThank you for reaching out. We understand you’d like to swap your double linen bedding for a king size. We don’t offer direct exchanges, so the process is to return the double set for a refund and then place a new order for the king set.\n\nTo start the return, please email us your order number and let us know you’d like to return the double bedding. We’ll send you a prepaid label; £2.95 will be deducted from your refund for the label unless the item is faulty.\n\nThe king linen bedding set is priced at £165. If you have a discount code or are eligible for any promotions, a teammate will confirm the details for you.\n\nIf you have any further questions, a teammate will be happy to assist.\n\nBest regards,\nJuniper & Pine Support",
-  "reason": "",
-  "unsupported": [],
-  "calls": 4,
-  "seconds": 1.501542689,
-  "cost": 0.00152225
- },
- {
-  "id": "e055",
-  "status": "drafted",
-  "category": "customer_feedback",
-  "found": null,
-  "drafts_written": 1,
-  "draft": "Hello Judy,\n\nThank you for your kind words about the return assistance you received last week. We’ll be sure to pass your thanks on to the team.\n\nBest regards,\nJuniper & Pine Support",
-  "reason": "",
-  "unsupported": [],
-  "calls": 3,
-  "seconds": 0.5812886310000001,
-  "cost": 0.0007328500000000001
- },
- {
-  "id": "e056",
-  "status": "drafted",
-  "category": "customer_complaint",
-  "found": null,
-  "drafts_written": 1,
-  "draft": "Hello Una,\n\nI'm sorry to hear that the checkout crashed three times and that you lost your basket each time. That must have been frustrating.\n\nA teammate will investigate the issue and get back to you with an update.\n\nBest regards,\nJuniper & Pine Support",
-  "reason": "",
-  "unsupported": [],
-  "calls": 3,
-  "seconds": 0.941686672,
-  "cost": 0.00094778
+  "seconds": 1.32438716,
+  "cost": 0.0016053
  }
 ]
