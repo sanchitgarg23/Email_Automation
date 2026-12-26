@@ -7,10 +7,8 @@ font = "sans serif"
 
 [server]
 headless = true
-enableCORS = false
-enableXsrfProtection = false
-maxUploadSize = 50
+# The dashboard shows customer email and has no login, so keep it on this machine.
+address = "localhost"
 
 [browser]
 gatherUsageStats = false
-
