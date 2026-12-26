@@ -6,10 +6,10 @@ Measures the agent on 150 fictional emails to a made-up shop, Juniper & Pine. It
 python -m evals                # run or continue the development set (100 emails)
 python -m evals --split test   # the held-out set (50 emails), for final scores only
 python -m evals --check-judge  # test the judge on 12 replies with known answers
-streamlit run label.py         # check the labels by hand
+python -m streamlit run label.py         # check the labels by hand
 ```
 
-Results go to `results/`. Finished answers are cached in `var/`, so an interrupted run carries on where it stopped. Groq's free plan allows 100 requests a day per model and each email needs up to nine, so a full run takes several days. Changing a prompt or model makes the affected answers run again.
+Results go to `results/`. The first version's scores are kept in `results/baseline/`, and `results/comparison.md` compares both versions on the emails they have both answered. Finished answers are cached in `var/`, so an interrupted run carries on where it stopped. Groq's free plan allows 100 requests a day per model and each email needs up to nine, so a full run takes several days. Changing a prompt or model makes the affected answers run again.
 
 ## What is measured
 

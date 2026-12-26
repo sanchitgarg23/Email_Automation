@@ -1,5 +1,6 @@
 """SQLite record of every email, so none is handled twice or lost."""
 
+import json
 import sqlite3
 import time
 from collections.abc import Iterator
@@ -20,6 +21,7 @@ CREATE TABLE IF NOT EXISTS emails (
     category   TEXT,
     reason     TEXT NOT NULL DEFAULT '',
     draft      TEXT NOT NULL DEFAULT '',
+    sources    TEXT NOT NULL DEFAULT '[]',
     draft_id   TEXT NOT NULL DEFAULT '',
     runs       INTEGER NOT NULL DEFAULT 1,
     updated_at REAL NOT NULL
@@ -43,6 +45,9 @@ class EmailLog:
         path.parent.mkdir(parents=True, exist_ok=True)
         with self._connect() as db:
             db.execute(SCHEMA)
+            columns = {row["name"] for row in db.execute("PRAGMA table_info(emails)")}
+            if "sources" not in columns:  # a log made before replies cited their sources
+                db.execute("ALTER TABLE emails ADD COLUMN sources TEXT NOT NULL DEFAULT '[]'")
 
     @contextmanager
     def _connect(self) -> Iterator[sqlite3.Connection]:
@@ -73,11 +78,11 @@ class EmailLog:
             )
 
     def finish(self, result: Result) -> None:
-        values = result.model_dump(mode="json") | {"now": time.time()}
+        values = result.model_dump(mode="json") | {"now": time.time(), "sources": json.dumps(result.sources)}
         with self._connect() as db:
             db.execute(
                 """UPDATE emails SET status = :status, category = :category, reason = :reason,
-                   draft = :draft, draft_id = :draft_id, updated_at = :now
+                   draft = :draft, sources = :sources, draft_id = :draft_id, updated_at = :now
                    WHERE email_id = :email_id""",
                 values,
             )
@@ -87,7 +92,10 @@ class EmailLog:
             rows = db.execute(
                 "SELECT * FROM emails ORDER BY updated_at DESC, rowid DESC LIMIT ?", (limit,)
             ).fetchall()
-        return [Result(**{key: row[key] for key in Result.model_fields}) for row in rows]
+        return [
+            Result(**{key: row[key] for key in Result.model_fields} | {"sources": json.loads(row["sources"])})
+            for row in rows
+        ]
 
     def counts(self) -> dict[str, int]:
         with self._connect() as db:
