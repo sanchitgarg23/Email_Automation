@@ -17,7 +17,7 @@ from support_agent.models import ModelError, Status
 from .chat import RecordingChat, groq_chat
 from .data import HERE, KNOWLEDGE, Example, all_sections, load_examples, section_title, shop_settings
 from .judge import JUDGE_MODEL, Judge
-from .score import Outcome, report
+from .score import Outcome, compare, load_outcomes, report
 
 
 def run_agent(example: Example, chat, knowledge, settings) -> Outcome:
@@ -41,6 +41,7 @@ def run_agent(example: Example, chat, knowledge, settings) -> Outcome:
         found=sorted({section_title(f) for f in state["facts"]}) if "facts" in state else None,
         drafts_written=state.get("drafts_written", 0),
         draft=state.get("draft", ""),
+        sources=state.get("sources", []),
         reason=state.get("reason", ""),
     )
 
@@ -117,6 +118,10 @@ def main() -> int:
         print(f"{example.id} {outcome.status.value} ({outcome.calls} calls)", flush=True)
 
     write_results(args.output, args.split, examples, outcomes, settings.groq_model)
+    baseline = args.output / "baseline" / f"{args.split}.json"
+    if baseline.exists():
+        comparison = compare(examples, load_outcomes(baseline), outcomes)
+        (args.output / "comparison.md").write_text(comparison, encoding="utf-8")
     print((args.output / f"{args.split}.md").read_text(encoding="utf-8"))
     for message in filter(None, (stopped, judge_stopped)):
         print(f"Stopped early: {message}\nFinished answers are saved. Run again later to continue.", file=sys.stderr)

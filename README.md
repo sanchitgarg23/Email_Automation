@@ -13,11 +13,12 @@ flowchart LR
     Inbox --> Screen
     Screen -->|newsletter or auto-reply| Skip
     Screen -->|no readable text| Person[Needs a person]
-    Screen --> Classify
-    Classify -->|unrelated| Skip
-    Classify -->|question| Research[Search company knowledge]
-    Classify -->|complaint or feedback| Write
+    Screen --> Triage[Classify and check risk]
+    Triage -->|unrelated| Skip
+    Triage -->|question or complaint| Research[Search company knowledge]
+    Triage -->|feedback| Write
     Research --> Write
+    Write -->|risky, or facts missing| Person
     Write --> Review
     Review -->|changes needed| Write
     Review -->|approved| Draft[Save Gmail draft]
@@ -26,7 +27,8 @@ flowchart LR
 
 - **No duplicates:** an SQLite log records every email, so repeat scans don't handle it twice.
 - **Failures are visible:** a failed email is recorded with its reason and tried up to three times in total. The rest of the inbox carries on.
-- **Reviewed against the facts:** the reviewer sees the same company facts as the writer.
+- **Knows when to stop:** refunds, faulty items, injuries, legal threats, payment problems and questions the facts don't answer go to a person, with a suggested reply. Nothing is saved to Gmail for these.
+- **Shows its sources:** each reply lists the facts it used, and the reviewer checks it against the same facts.
 - **Local search:** embeddings run on your machine. Email text and the matching facts are sent to Groq.
 
 ## Set up
@@ -52,7 +54,7 @@ To use Gmail, set `MY_EMAIL` in `.env`, enable the Gmail API in Google Cloud, an
 
 | Command | What it does |
 |---|---|
-| `streamlit run app.py` | Dashboard at http://localhost:8501 |
+| `python -m streamlit run app.py` | Dashboard at http://localhost:8501 |
 | `python -m support_agent scan` | Checks Gmail once |
 | `python -m support_agent watch` | Keeps checking Gmail |
 | `python -m support_agent index` | Updates the search index |
@@ -61,6 +63,18 @@ To use Gmail, set `MY_EMAIL` in `.env`, enable the Gmail API in Google Cloud, an
 The dashboard has no login, so it only listens on your machine. The API needs `API_TOKEN` in `.env`, sent as `Authorization: Bearer <token>`.
 
 To change what the agent knows, edit the `.txt` and `.md` files in `data/`. The index updates itself on the next run.
+
+## Public demo
+
+```bash
+python -m streamlit run public_demo/app.py
+```
+
+A separate page that is safe to host. It uses the made-up shop, has no Gmail access and stores nothing visitors type. It shows saved answers, so it works without a key.
+
+To host it on [Streamlit Community Cloud](https://share.streamlit.io), create an app from this repository with `public_demo/app.py` as the main file and Python 3.11. Do not deploy `app.py`, which has no login.
+
+Live runs are off by default. To allow them, add `GROQ_API_KEY = "..."` and `DEMO_LIVE = "true"` to the app's secrets. Each visit gets 2 runs, with 10 a day across all visitors.
 
 ## Test it
 
@@ -73,23 +87,23 @@ The tests use a fake model and mailbox, so they need no keys. One file uses the 
 
 ## Results so far
 
-**Partial:** 56 of 100 development emails so far, with every label checked by a person. Brackets show the 95% interval.
+The first version answered complaints without looking up any policy, and never passed one to a person. Measuring it showed both problems, and this version fixes them. Both versions answered the same 27 development emails, whose labels were all checked by a person.
 
-| Measure | Result |
-|---|---|
-| Correct category | 56 of 56 (94% to 100%) |
-| All needed facts found | 21 of 37 (41% to 71%) |
-| Drafts with an unsupported claim | 1 of 48 (0% to 11%) |
-| Should have gone to a person but did not | 19 of 19 (83% to 100%) |
-| Model cost | about $1 per 1,000 emails |
-| Model time per email | 0.9 seconds median |
+| Measure | Before | After |
+|---|---|---|
+| All needed facts found | 11 of 19 | **18 of 19** |
+| Should have gone to a person but did not | 9 of 9 | **0 of 9** |
+| Went to a person needlessly | 0 of 18 | 0 of 18 |
+| Correct category | 27 of 27 | 27 of 27 |
+| Drafts with an unsupported claim | 1 of 23 | 2 of 14 |
+| Model cost per 1,000 emails | $0.97 | $1.34 |
 
-The two weak rows have known causes. The agent does not search company knowledge for complaints, and it has no rules yet for handing risky emails to a person. See the [full report](evals/results/dev.md) and [how it is measured](evals/README.md).
+**Read these with care.** The sample is small, and these emails guided the changes, so expect lower scores on new ones. Unsupported claims did not improve. The judge also misses some mistakes: one reply suggested two £25 gift cards to make £75. See the [comparison](evals/results/comparison.md), the [full report](evals/results/dev.md) and [how it is measured](evals/README.md).
 
 ## Not done yet
 
 - The evaluation is only partly run, because Groq's free plan limits requests per day.
-- Complaints are not researched, and risky emails are not handed to a person automatically.
+- The 50 held-out emails have not been scored, so results on unseen emails are unknown.
 - Replies are approved in Gmail. The dashboard can't edit or approve them.
 - Emails that arrive while nothing is running are missed if they are older than `LOOKBACK_HOURS` (8 by default) at the next scan.
 
