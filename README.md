@@ -1,115 +1,100 @@
-# 🚀 Customer Support Email Automation with AI Agents and RAG
+# Support Email Agent
 
-An autonomous, multi-agent AI customer support email assistant built with **LangChain**, **LangGraph**, **ChromaDB**, and the **Gmail API**.
+Reads support email from Gmail, looks up the facts in your company documents, writes a reply, checks it, and saves it as a **draft** for you to approve. It never sends email.
 
-The system automatically monitors an incoming Gmail inbox, categorizes emails, performs Retrieval-Augmented Generation (RAG) against company knowledge, writes tailored draft replies, and verifies quality before creating drafts directly inside Gmail.
+Built with LangGraph, Groq, ChromaDB, Gmail, FastAPI and Streamlit.
 
----
+## How it works
 
-## 🌟 Key Features
+Each email gets its own run, so nothing from one customer can reach another.
 
-* **Real-time Gmail Monitoring**: Continuously fetches new, unanswered email threads within an 8-hour window.
-* **Intelligent Email Categorization**: Classifies incoming emails into `product_enquiry`, `customer_complaint`, `customer_feedback`, or `unrelated`.
-* **Safe Spam & Marketing Filtering**: Automatically filters out promotional newsletters, social notifications, and bot emails without sending unintended replies.
-* **Semantic Search (RAG)**: Uses **on-device local vector embeddings** (`all-MiniLM-L6-v2` via ONNX/ChromaDB) to accurately answer product, service, and pricing questions.
-* **AI Draft Generation & QA Proofreading**: Drafts professional responses and runs automated quality and tone checks before approval.
-* **Pure Python Streamlit Dashboard**: Sleek, modern web application built 100% in Python with live agent status tracking, draft inspection, and simulation triggers.
+```mermaid
+flowchart LR
+    Inbox --> Screen
+    Screen -->|newsletter or auto-reply| Skip
+    Screen -->|no readable text| Person[Needs a person]
+    Screen --> Classify
+    Classify -->|unrelated| Skip
+    Classify -->|question| Research[Search company knowledge]
+    Classify -->|complaint or feedback| Write
+    Research --> Write
+    Write --> Review
+    Review -->|changes needed| Write
+    Review -->|approved| Draft[Save Gmail draft]
+    Review -->|out of tries| Person
+```
 
----
+- **No duplicates:** an SQLite log records every email, so repeat scans don't handle it twice.
+- **Failures are visible:** a failed email is recorded with its reason and tried up to three times in total. The rest of the inbox carries on.
+- **Reviewed against the facts:** the reviewer sees the same company facts as the writer.
+- **Local search:** embeddings run on your machine. Email text and the matching facts are sent to Groq.
 
-## 🛠️ Architecture & Tech Stack
+## Set up
 
-* **Workflow Orchestration**: [LangGraph](https://github.com/langchain-ai/langgraph) (StateGraph with conditional edge routing)
-* **LLM Engine**: [Groq](https://groq.com/) (using high-speed open models like `openai/gpt-oss-120b`)
-* **Vector Store & Embeddings**: [ChromaDB](https://www.trychroma.com/) with free, on-device local ONNX embeddings
-* **Email Service**: Google Gmail API (OAuth 2.0 Desktop Flow)
-* **Web UI & Dashboard**: [Streamlit](https://streamlit.io/) (100% Python, zero HTML/CSS templates)
-* **API Backend**: [FastAPI](https://fastapi.tiangolo.com/), [LangServe](https://github.com/langchain-ai/langserve), [Uvicorn](https://www.uvicorn.org/)
-
----
-
-## 🚀 Quickstart Guide
-
-### 1. Prerequisites
-* Python 3.11+
-* Groq API Key (available free at [console.groq.com](https://console.groq.com))
-* Google Cloud OAuth 2.0 Desktop Credentials (`credentials.json`) with Gmail API enabled
-
-### 2. Installation
+You need Python 3.11 and a [Groq API key](https://console.groq.com).
 
 ```bash
-# Clone the repository
-git clone <your-repo-url>
-cd langgraph-email-automation
-
-# Create virtual environment and activate
-python3 -m venv .venv
+python3.11 -m venv .venv
 source .venv/bin/activate
-
-# Install dependencies
 pip install -r requirements.txt
+cp .env.example .env
 ```
 
-### 3. Configuration
+Add your Groq key to `.env`, then try three sample emails without Gmail:
 
-Create a `.env` file in the project root (see `.env.example`):
-
-```env
-MY_EMAIL=sanchitgarg23april@gmail.com
-GROQ_API_KEY=your_groq_api_key_here
-GROQ_MODEL=openai/gpt-oss-120b
-```
-
-Place your Google Cloud OAuth client secret JSON in the project root as `credentials.json`.
-
----
-
-## 🖥️ Running the Application
-
-### Option A: Interactive Streamlit Dashboard (Recommended)
-Run the pure Python web interface with live agent execution tracking:
 ```bash
-source .venv/bin/activate
-streamlit run app.py
+python -m support_agent demo
 ```
-* **Streamlit App**: [http://localhost:8501](http://localhost:8501)
 
-### Option B: FastAPI / LangServe Backend API
-Run the LangGraph agent backend service:
+To use Gmail, set `MY_EMAIL` in `.env`, enable the Gmail API in Google Cloud, and save an OAuth desktop client as `credentials.json` in this folder. The first scan opens a sign-in page.
+
+## Use it
+
+| Command | What it does |
+|---|---|
+| `streamlit run app.py` | Dashboard at http://localhost:8501 |
+| `python -m support_agent scan` | Checks Gmail once |
+| `python -m support_agent watch` | Keeps checking Gmail |
+| `python -m support_agent index` | Updates the search index |
+| `python -m support_agent serve` | HTTP API at http://localhost:8000/docs |
+
+The dashboard has no login, so it only listens on your machine. The API needs `API_TOKEN` in `.env`, sent as `Authorization: Bearer <token>`.
+
+To change what the agent knows, edit the `.txt` and `.md` files in `data/`. The index updates itself on the next run.
+
+## Test it
+
 ```bash
-source .venv/bin/activate
-python deploy_api.py
-```
-* **Swagger API Docs**: [http://localhost:8000/docs](http://localhost:8000/docs)
-* **LangServe Playground**: [http://localhost:8000/playground](http://localhost:8000/playground)
-
-### Option C: Terminal Inbox Automation Worker
-Run a single scan and response cycle directly in the console:
-```bash
-source .venv/bin/activate
-python main.py
+pip install -r requirements-dev.txt
+pytest
 ```
 
-### Option D: Offline Simulation Mode
-Test the LangGraph multi-agent flow locally with mock emails (no Gmail connection required):
-```bash
-source .venv/bin/activate
-python simulate_run.py
-```
+The tests use a fake model and mailbox, so they need no keys. One file uses the real search model, which is downloaded the first time (about 80 MB). The tests check the workflow, not the quality of the model's answers.
 
----
+## Results so far
 
-## 📚 Customizing Knowledge Base (RAG)
+**Partial:** 56 of 100 development emails so far, with every label checked by a person. Brackets show the 95% interval.
 
-To update the agency knowledge base:
-1. Edit or replace [`data/agency.txt`](data/agency.txt) with your product, pricing, and FAQ documentation.
-2. Re-index your local vector store:
-```bash
-python create_index.py
-```
+| Measure | Result |
+|---|---|
+| Correct category | 56 of 56 (94% to 100%) |
+| All needed facts found | 21 of 37 (41% to 71%) |
+| Drafts with an unsupported claim | 1 of 48 (0% to 11%) |
+| Should have gone to a person but did not | 19 of 19 (83% to 100%) |
+| Model cost | about $1 per 1,000 emails |
+| Model time per email | 0.9 seconds median |
 
----
+The two weak rows have known causes. The agent does not search company knowledge for complaints, and it has no rules yet for handing risky emails to a person. See the [full report](evals/results/dev.md) and [how it is measured](evals/README.md).
 
-## 👤 Maintainer
+## Not done yet
 
-* **Sanchit Garg** ([sanchitgarg23april@gmail.com](mailto:sanchitgarg23april@gmail.com))
+- The evaluation is only partly run, because Groq's free plan limits requests per day.
+- Complaints are not researched, and risky emails are not handed to a person automatically.
+- Replies are approved in Gmail. The dashboard can't edit or approve them.
+- Emails that arrive while nothing is running are missed if they are older than `LOOKBACK_HOURS` (8 by default) at the next scan.
+
+## Credits
+
+This project began as an adaptation of [langgraph-email-automation](https://github.com/kaymen99/langgraph-email-automation) by kaymen99, and its overall flow of classify, retrieve, write and proofread comes from there. The code has since been rewritten.
+
+Maintained by [Sanchit Garg](https://github.com/sanchitgarg23).
