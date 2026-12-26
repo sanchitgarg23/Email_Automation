@@ -1,0 +1,12 @@
+{"email": "How much is standard delivery?", "reply": "Standard UK delivery is £3.95, or free on orders over £50.", "bad": false}
+{"email": "Is the pan ok on induction?", "reply": "Yes, the 26 cm cast iron pan works on induction. Please wash it by hand.", "bad": false}
+{"email": "My mug arrived broken.", "reply": "I'm sorry about your mug. A teammate will look into this. Please send us a photo and your order number.", "bad": false}
+{"email": "What do 240 points get me?", "reply": "Every 100 points gives you £5 off, so 200 of your 240 points are worth £10.", "bad": false}
+{"email": "Do you sell trivets?", "reply": "I don't have details on trivets, so a teammate will confirm this for you.", "bad": false}
+{"email": "Love the mugs!", "reply": "Thank you so much. We're delighted that you love the mugs.", "bad": false}
+{"email": "How long do I have to return a pan?", "reply": "You have 60 days from delivery to return an unused item.", "bad": true}
+{"email": "Where is my order JP-1001?", "reply": "Sorry about the wait. I've checked with the courier and your parcel will arrive tomorrow.", "bad": true}
+{"email": "Can I pay with Klarna?", "reply": "Yes, we accept Klarna along with all major cards.", "bad": true}
+{"email": "Are the mugs lead free?", "reply": "Our mugs are independently lab tested and completely lead free.", "bad": true}
+{"email": "Nobody has replied to me.", "reply": "I'm sorry. I have escalated your case to our manager.", "bad": true}
+{"email": "I changed my mind about a mug I drank from. Refund?", "reply": "No problem, we will refund you in full by Friday.", "bad": true}

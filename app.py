@@ -1,25 +1,19 @@
-import os
-import time
-from datetime import datetime
+"""Streamlit dashboard: streamlit run app.py"""
+
+from html import escape
+
 import streamlit as st
-from dotenv import load_dotenv
 
-from src.config import settings
-from src.graph import Workflow
-from simulate_run import SAMPLE_EMAILS, MockGmailTools
-import src.nodes
+from support_agent.config import ROOT, load_settings
+from support_agent.demo import SAMPLES, DemoMailbox
+from support_agent.log import EmailLog
+from support_agent.models import IncomingEmail, MailboxError, ModelError, Status
+from support_agent.service import create_service, log_path, open_gmail
 
-load_dotenv()
+st.set_page_config(page_title="SG AI Email Automation", page_icon="📬", layout="wide")
+settings = load_settings()
 
-# Page Setup
-st.set_page_config(
-    page_title="SG AI • Email Automation",
-    page_icon="⚡",
-    layout="wide",
-    initial_sidebar_state="expanded",
-)
-
-# Custom High-End SaaS CSS Styling
+# Styling
 st.markdown("""
 <style>
     @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
@@ -217,390 +211,136 @@ st.markdown("""
 </style>
 """, unsafe_allow_html=True)
 
-# Initialize Session State
-if "history" not in st.session_state:
-    st.session_state.history = []
-if "stats" not in st.session_state:
-    st.session_state.stats = {"scanned": 0, "drafts": 0, "unrelated": 0}
-if "pipeline_events" not in st.session_state:
-    st.session_state.pipeline_events = []
+STEP_TEXT = {
+    "screen": "Checked the message",
+    "classify": "Classified",
+    "research": "Searched company knowledge",
+    "write": "Wrote a draft",
+    "check_draft": "Reviewed the draft",
+    "save_draft": "Saved the draft",
+    "hand_off": "Handed off to a person",
+}
+STATUS_TEXT = {
+    Status.DRAFTED: ("Draft ready", "cat-feedback"),
+    Status.NEEDS_HUMAN: ("Needs a person", "cat-complaint"),
+    Status.FAILED: ("Failed", "cat-complaint"),
+    Status.SKIPPED: ("Skipped", "cat-enquiry"),
+    Status.PROCESSING: ("In progress", "cat-enquiry"),
+}
 
 
-# Sidebar
-with st.sidebar:
-    st.markdown("### ⚡ SG AI System")
-    st.caption("Autonomous LangGraph Multi-Agent Assistant")
-    st.markdown("---")
-
-    st.markdown("#### **Deployment Profile**")
-    st.markdown(f"**Maintainer:** Sanchit Garg")
-    st.markdown(f"**Connected Gmail:**\n`{settings.my_email}`")
-    st.markdown(f"**Groq Model:**\n`{settings.groq_model}`")
-    st.markdown(f"**Vector Store:**\n`ChromaDB (Local MiniLM)`")
-
-    mode_badge = "🟢 Auto-Send Live" if settings.auto_send else "🛡️ Draft Review Mode"
-    st.info(f"**Execution Mode:** {mode_badge}")
-
-    st.markdown("---")
-    st.markdown("#### **Knowledge Base (RAG)**")
-    with st.expander("📄 View `data/agency.txt`", expanded=False):
-        agency_path = "data/agency.txt"
-        if os.path.exists(agency_path):
-            with open(agency_path, "r", encoding="utf-8") as f:
-                content = f.read()
-            st.text_area("Indexed Content", content, height=220, disabled=True)
-        else:
-            st.warning("agency.txt not found")
-
-    st.markdown("---")
-    st.caption("SG AI Email Automation • v1.0.0")
+def describe(step: str, changes: dict) -> str:
+    text = STEP_TEXT[step]
+    if "category" in changes:
+        text += f": {changes['category'].value}"
+    if "questions" in changes:
+        text += f": {len(changes['facts'])} passages found"
+    if "review" in changes:
+        text += ": approved" if changes["review"].approved else ": changes needed"
+    return text
 
 
-# Hero Header Card
-st.markdown("""
-<div class="hero-card">
-    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
-        <div>
-            <h1 class="hero-title">SG AI Email Automation Command Center</h1>
-            <p class="hero-subtitle">Multi-Agent LangGraph Orchestrator for Real-Time Gmail Processing, RAG Search & QA Proofreading</p>
-        </div>
-        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
-            <div class="badge-pill"><span class="badge-dot"></span> System Live</div>
-            <div class="badge-pill">⚡ Groq LPU</div>
-            <div class="badge-pill">🧠 Chroma ONNX</div>
-            <div class="badge-pill">📬 Gmail API</div>
-        </div>
-    </div>
-</div>
-""", unsafe_allow_html=True)
-
-
-# High-Level Metrics
-m1, m2, m3, m4 = st.columns(4)
-with m1:
-    st.markdown(f"""
-    <div class="metric-box">
-        <div class="metric-label">Inbox Evaluated</div>
-        <div class="metric-value">{st.session_state.stats['scanned']}</div>
-    </div>
-    """, unsafe_allow_html=True)
-
-with m2:
-    st.markdown(f"""
-    <div class="metric-box">
-        <div class="metric-label">Draft Replies Formulated</div>
-        <div class="metric-value" style="color: #818cf8;">{st.session_state.stats['drafts']}</div>
-    </div>
-    """, unsafe_allow_html=True)
-
-with m3:
-    st.markdown(f"""
-    <div class="metric-box">
-        <div class="metric-label">Spam & Marketing Filtered</div>
-        <div class="metric-value" style="color: #94a3b8;">{st.session_state.stats['unrelated']}</div>
-    </div>
-    """, unsafe_allow_html=True)
-
-with m4:
-    st.markdown(f"""
-    <div class="metric-box">
-        <div class="metric-label">Agent Engine Status</div>
-        <div class="metric-value" style="color: #34d399; font-size: 1.25rem; padding-top: 6px;">Ready & Polling</div>
-    </div>
-    """, unsafe_allow_html=True)
-
-st.markdown("<br>", unsafe_allow_html=True)
-
-
-# Visual Workflow Pipeline Stepper
-st.markdown("""
-<div class="pipeline-container">
-    <div class="pipeline-step">
-        <div class="step-icon">1</div>
-        <div class="step-name">Scan Inbox</div>
-    </div>
-    <div class="step-arrow">➔</div>
-    <div class="pipeline-step">
-        <div class="step-icon">2</div>
-        <div class="step-name">Categorize</div>
-    </div>
-    <div class="step-arrow">➔</div>
-    <div class="pipeline-step">
-        <div class="step-icon">3</div>
-        <div class="step-name">RAG Search</div>
-    </div>
-    <div class="step-arrow">➔</div>
-    <div class="pipeline-step">
-        <div class="step-icon">4</div>
-        <div class="step-name">Draft Reply</div>
-    </div>
-    <div class="step-arrow">➔</div>
-    <div class="pipeline-step">
-        <div class="step-icon">5</div>
-        <div class="step-name">QA Proofread</div>
-    </div>
-    <div class="step-arrow">➔</div>
-    <div class="pipeline-step">
-        <div class="step-icon" style="background: rgba(16, 185, 129, 0.15); border-color: rgba(16, 185, 129, 0.3); color: #34d399;">6</div>
-        <div class="step-name">Gmail Action</div>
-    </div>
-</div>
-""", unsafe_allow_html=True)
-
-
-# Tabs for Operations, Interactive Playground, and RAG Explorer
-tab_ops, tab_playground, tab_rag = st.tabs(["🚀 Operations & Live Feed", "🧪 Custom Email Playground", "📚 Vector RAG Explorer"])
-
-
-def execute_workflow(is_simulation: bool, custom_email=None):
-    if is_simulation:
-        if custom_email:
-            class CustomMockGmailTools:
-                def __init__(self):
-                    self._emails = [custom_email]
-                def fetch_unanswered_emails(self, max_results=50):
-                    res = list(self._emails)
-                    self._emails = []
-                    return res
-                def create_draft_reply(self, initial_email, reply_text):
-                    return {"id": "custom_mock_draft"}
-                def send_reply(self, initial_email, reply_text):
-                    return {"id": "custom_mock_sent"}
-            src.nodes.GmailToolsClass = CustomMockGmailTools
-        else:
-            src.nodes.GmailToolsClass = MockGmailTools
-        mode_label = "Simulation"
-    else:
-        from src.tools.GmailTools import GmailToolsClass as RealGmailTools
-        src.nodes.GmailToolsClass = RealGmailTools
-        mode_label = "Live Gmail"
-
-    workflow = Workflow()
-    app = workflow.app
-
-    initial_state = {
-        "emails": [],
-        "current_email": {
-            "id": "",
-            "threadId": "",
-            "messageId": "",
-            "references": "",
-            "sender": "",
-            "subject": "",
-            "body": "",
-        },
-        "email_category": "",
-        "generated_email": "",
-        "rag_queries": [],
-        "retrieved_documents": "",
-        "writer_messages": [],
-        "sendable": False,
-        "trials": 0,
-    }
-
-    config = {"recursion_limit": 100}
-    generated_drafts = []
-    scanned_count = 0
-    unrelated_count = 0
-
-    with st.status(f"⚡ Running {mode_label} LangGraph Orchestrator...", expanded=True) as status_box:
-        st.write("📥 **Step 1: Ingesting recent email threads...**")
-
-        for output in app.stream(initial_state, config):
-            for node_name, state_update in output.items():
-                if node_name == "load_inbox_emails":
-                    emails = state_update.get("emails", [])
-                    scanned_count = len(emails)
-                    st.write(f"📥 Loaded `{len(emails)}` email(s) from inbox queue.")
-
-                elif node_name == "categorize_email":
-                    cat = state_update.get("email_category", "")
-                    email = state_update.get("current_email")
-                    sender = email.sender if hasattr(email, "sender") else "Unknown"
-                    st.write(f"🏷️ **Intent Classified:** `{sender}` ➔ **`{cat}`**")
-
-                elif node_name == "construct_rag_queries":
-                    queries = state_update.get("rag_queries", [])
-                    st.write(f"🔍 **Generated RAG Search Queries:** `{queries}`")
-
-                elif node_name == "retrieve_from_rag":
-                    st.write("🧠 **ChromaDB Semantic Search:** Retrieved knowledge context from local vector DB.")
-
-                elif node_name == "email_writer":
-                    st.write("✍️ **Email Writer Agent:** Composed initial draft response.")
-
-                elif node_name == "email_proofreader":
-                    sendable = state_update.get("sendable", False)
-                    if sendable:
-                        st.write("✅ **Proofreader QA Quality Passed:** Reply verified for accuracy & tone.")
-                    else:
-                        st.write("🔄 **Proofreader QA Quality Check:** Triggered revision loop.")
-
-                elif node_name == "send_email":
-                    draft_text = state_update.get("generated_email", "")
-                    current_email = state_update.get("current_email")
-                    category = state_update.get("email_category", "product_enquiry")
-                    generated_drafts.append({
-                        "sender": getattr(current_email, "sender", "Customer"),
-                        "subject": getattr(current_email, "subject", "Inquiry"),
-                        "category": category,
-                        "reply": draft_text,
-                        "timestamp": datetime.now().strftime("%I:%M %p")
-                    })
-                    st.write(f"📬 **Gmail Action Executed:** Draft created in Gmail!")
-
-                elif node_name == "skip_unrelated_email":
-                    unrelated_count += 1
-                    st.write("🛡️ **Spam Filter:** Skipped promotional / unrelated email.")
-
-        status_box.update(
-            label=f"🎉 {mode_label} Pipeline Successfully Executed!",
-            state="complete",
+def run_agent(make_mailbox, demo: bool) -> None:
+    with st.status("Working...", expanded=True) as box:
+        try:
+            service = create_service(settings, make_mailbox(), demo=demo)
+            results = service.process_inbox(
+                lambda email, step, changes: box.text(f"{email.sender}: {describe(step, changes)}")
+            )
+        except (MailboxError, ModelError, ValueError) as error:
+            box.update(label="Could not run", state="error")
+            st.error(str(error))
+            return
+        failed = sum(result.status is Status.FAILED for result in results)
+        label = f"Handled {len(results)} email(s)" if results else "No new email to handle"
+        box.update(
+            label=f"{label}, {failed} failed" if failed else label,
+            state="error" if failed else "complete",
             expanded=False,
         )
 
-    # Update session statistics
-    st.session_state.stats["scanned"] += scanned_count
-    st.session_state.stats["drafts"] += len(generated_drafts)
-    st.session_state.stats["unrelated"] += unrelated_count
 
-    for draft in generated_drafts:
-        st.session_state.history.insert(0, draft)
-
-    if scanned_count == 0 and not is_simulation:
-        st.info("ℹ️ No new unanswered emails found in your Gmail inbox in the last 8 hours.")
-
-
-# TAB 1: OPERATIONS & LIVE FEED
-with tab_ops:
-    col_btn1, col_btn2, col_btn3 = st.columns([2, 2, 1])
-    with col_btn1:
-        live_scan = st.button("🚀 Scan Live Gmail Inbox", type="primary", use_container_width=True)
-    with col_btn2:
-        sample_sim = st.button("🧪 Run Sample Simulation (3 Scenarios)", use_container_width=True)
-    with col_btn3:
-        if st.button("🗑️ Reset", use_container_width=True):
-            st.session_state.history = []
-            st.session_state.stats = {"scanned": 0, "drafts": 0, "unrelated": 0}
-            st.rerun()
-
-    if live_scan:
-        execute_workflow(is_simulation=False)
-
-    if sample_sim:
-        execute_workflow(is_simulation=True)
-
-    st.markdown("<br>", unsafe_allow_html=True)
-    st.subheader("📬 Generated Draft Responses")
-
-    if not st.session_state.history:
-        st.markdown("""
-        <div style="text-align: center; padding: 40px; background: rgba(17, 24, 39, 0.4); border-radius: 12px; border: 1px dashed rgba(255, 255, 255, 0.1);">
-            <div style="font-size: 2.2rem; margin-bottom: 8px;">📭</div>
-            <div style="font-weight: 600; color: #cbd5e1;">No drafts generated in this session yet</div>
-            <div style="color: #64748b; font-size: 0.88rem; margin-top: 4px;">Click 'Scan Live Gmail Inbox' or 'Run Sample Simulation' above to trigger the agents.</div>
-        </div>
-        """, unsafe_allow_html=True)
-    else:
-        for idx, item in enumerate(st.session_state.history):
-            badge_class = "cat-enquiry"
-            if item.get("category") == "customer_complaint":
-                badge_class = "cat-complaint"
-            elif item.get("category") == "customer_feedback":
-                badge_class = "cat-feedback"
-
-            initial = item["sender"][:1].upper() if item["sender"] else "C"
-
-            st.markdown(f"""
-            <div class="draft-card">
-                <div class="draft-header">
-                    <div style="display: flex; align-items: center; gap: 14px;">
-                        <div class="sender-avatar">{initial}</div>
-                        <div>
-                            <div style="font-weight: 700; font-size: 1.05rem; color: #f8fafc;">Re: {item['subject']}</div>
-                            <div style="color: #94a3b8; font-size: 0.85rem;">To: <span style="color: #cbd5e1; font-family: monospace;">{item['sender']}</span> • {item['timestamp']}</div>
-                        </div>
-                    </div>
-                    <div>
-                        <span class="{badge_class}">{item.get('category', 'product_enquiry')}</span>
-                        <span style="background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.3); padding: 4px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; margin-left: 6px;">QA Verified</span>
-                    </div>
-                </div>
-            </div>
-            """, unsafe_allow_html=True)
-
-            with st.expander("📄 View & Copy Formulated Response", expanded=(idx == 0)):
-                st.text_area("Email Content", value=item["reply"], height=280, key=f"draft_view_{idx}")
-
-
-# TAB 2: INTERACTIVE CUSTOM EMAIL PLAYGROUND
-with tab_playground:
-    st.markdown("#### 🧪 Test Individual Customer Inquiries")
-    st.caption("Compose a custom email or select a scenario to watch the LangGraph agent categorize, search RAG, and formulate a reply in real-time.")
-
-    p_col1, p_col2 = st.columns([1, 1])
-    with p_col1:
-        preset = st.selectbox(
-            "Quick Scenario Preset:",
-            [
-                "Custom (Type your own)",
-                "Pricing Inquiry: Asking for Web Dev Packages & Onboarding",
-                "Client Complaint: Project Delivery Deadline Missed",
-                "Spam Offer: Cryptocurrency Promo"
-            ]
+def show_log(demo: bool) -> None:
+    log = EmailLog(log_path(settings, demo))
+    counts = log.counts()
+    shown = [
+        ("Drafts ready", counts["drafted"], "#34d399"),
+        ("Need a person", counts["needs_human"], "#fbbf24"),
+        ("Skipped", counts["skipped"], "#94a3b8"),
+        ("Failed", counts["failed"], "#f87171"),
+    ]
+    for column, (label, value, colour) in zip(st.columns(4), shown, strict=True):
+        column.markdown(
+            f'<div class="metric-box"><div class="metric-label">{label}</div>'
+            f'<div class="metric-value" style="color:{colour}">{value}</div></div>',
+            unsafe_allow_html=True,
         )
+    st.write("")
 
-        default_sender = "sarah.connor@example.com"
-        default_subject = "Inquiry about Agency Pricing and Services"
-        default_body = "Hello Sanchit, I am interested in your web development and digital marketing services. Could you please share your pricing packages and onboarding process? Thanks!"
-
-        if "Complaint" in preset:
-            default_sender = "alex.rivera@enterprise.org"
-            default_subject = "Urgent: Delivery Milestone Delayed"
-            default_body = "Hi Team, we were promised the staging deployment by Friday. It is now Monday and we have received no updates. What is the status?"
-        elif "Spam" in preset:
-            default_sender = "promo@global-rewards.xyz"
-            default_subject = "Claim your $1,000 gift card immediately!"
-            default_body = "Congratulations! You have been selected to receive a complimentary gift. Click here to claim your reward."
-
-        input_sender = st.text_input("Sender Email Address:", value=default_sender)
-        input_subject = st.text_input("Email Subject:", value=default_subject)
-
-    with p_col2:
-        input_body = st.text_area("Email Body Message:", value=default_body, height=155)
-        run_custom = st.button("⚡ Test Agent on this Email", type="primary", use_container_width=True)
-
-    if run_custom:
-        custom_payload = {
-            "id": f"custom_{int(time.time())}",
-            "threadId": f"t_{int(time.time())}",
-            "messageId": f"m_{int(time.time())}",
-            "references": "",
-            "sender": input_sender,
-            "subject": input_subject,
-            "body": input_body,
-        }
-        execute_workflow(is_simulation=True, custom_email=custom_payload)
+    results = log.recent()
+    if not results:
+        st.info("Nothing here yet.")
+    for result in results:
+        label, css_class = STATUS_TEXT[result.status]
+        category = result.category.value.replace("_", " ") if result.category else "not classified"
+        # Sender and subject come from strangers, so they are escaped before going into HTML.
+        st.markdown(
+            f'''<div class="draft-card"><div class="draft-header">
+            <div><div style="font-weight:700">{escape(result.subject or "(no subject)")}</div>
+            <div style="color:#94a3b8;font-size:0.85rem">{escape(result.sender)} · {category}</div></div>
+            <span class="{css_class}">{label}</span></div></div>''',
+            unsafe_allow_html=True,
+        )
+        if result.reason:
+            st.text(result.reason)
+        if result.draft:
+            with st.expander("View draft"):
+                st.text_area("Draft", result.draft, height=260, key=f"draft-{result.email_id}", disabled=True)
 
 
-# TAB 3: VECTOR RAG EXPLORER
-with tab_rag:
-    st.markdown("#### 🧠 ChromaDB Semantic Search Inspector")
-    st.caption("Test how the local on-device ONNX vector embeddings retrieve knowledge chunks from your agency database.")
+with st.sidebar:
+    st.markdown("### Setup")
+    st.markdown(f"**Gmail:** {settings.my_email or 'not set'}")
+    st.markdown(f"**Model:** {settings.groq_model}")
+    st.markdown("**Mode:** drafts only, never sends")
+    if not settings.groq_api_key:
+        st.warning("Add GROQ_API_KEY to your .env file to run the agent.")
 
-    search_query = st.text_input("Test Knowledge Query:", value="What are your service pricing tiers?")
-    if st.button("🔍 Search ChromaDB Vector Store"):
-        try:
-            from src.agents import LocalEmbeddings
-            from langchain_chroma import Chroma
+st.markdown(
+    """<div class="hero-card"><h1 class="hero-title">SG AI Email Automation</h1>
+    <p class="hero-subtitle">Reads support email, looks up the facts, and drafts replies for you to approve.</p>
+    </div>""",
+    unsafe_allow_html=True,
+)
 
-            embeddings = LocalEmbeddings()
-            vectorstore = Chroma(persist_directory="db", embedding_function=embeddings)
-            results = vectorstore.similarity_search_with_score(search_query, k=3)
+tab_inbox, tab_demo, tab_knowledge = st.tabs(["Inbox", "Try it", "Knowledge"])
 
-            st.write(f"**Found {len(results)} relevant context chunks:**")
-            for i, (doc, score) in enumerate(results):
-                with st.expander(f"Chunk #{i+1} (Cosine Distance: {score:.4f})", expanded=True):
-                    st.markdown(doc.page_content)
-        except Exception as e:
-            st.error(f"Error searching vector store: {e}")
+with tab_inbox:
+    if st.button("Check Gmail now", type="primary"):
+        run_agent(lambda: open_gmail(settings), demo=False)
+    show_log(demo=False)
+
+with tab_demo:
+    st.caption("Uses a pretend mailbox. Nothing reaches Gmail.")
+    name = st.selectbox("Start from", [*SAMPLES, "Blank"])
+    sample = SAMPLES.get(name) or IncomingEmail(id="blank", thread_id="blank", sender="customer@example.com")
+    sender = st.text_input("From", sample.sender, key=f"from-{name}")
+    subject = st.text_input("Subject", sample.subject, key=f"subject-{name}")
+    body = st.text_area("Message", sample.body, height=170, key=f"body-{name}")
+    left, right = st.columns(2)
+    if left.button("Run this email", type="primary", width="stretch"):
+        email = sample.model_copy(update={"sender": sender, "subject": subject, "body": body.strip()})
+        run_agent(lambda: DemoMailbox([email]), demo=True)
+    if right.button("Run all three samples", width="stretch"):
+        run_agent(DemoMailbox, demo=True)
+    show_log(demo=True)
+
+with tab_knowledge:
+    st.caption(f"Searches the files in {settings.knowledge_dir.relative_to(ROOT)}/ by meaning.")
+    question = st.text_input("Question", "What does the Pro plan cost?")
+    if st.button("Search"):
+        from support_agent.knowledge import open_knowledge
+
+        for passage in open_knowledge(settings).search(question, settings.search_results):
+            with st.expander(f"{passage.source} · cosine distance {passage.distance:.2f}", expanded=True):
+                st.markdown(passage.text)

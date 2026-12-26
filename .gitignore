@@ -13,6 +13,7 @@ token.json
 # Local Vector Database & Indexes
 db/
 chroma/
+var/
 
 # Python cache & artifacts
 __pycache__/
@@ -20,6 +21,7 @@ __pycache__/
 *$py.class
 *.so
 .pytest_cache/
+.ruff_cache/
 
 # IDE & OS
 .DS_Store
