@@ -30,7 +30,7 @@ More detail: [comparison](evals/results/comparison.md), [full report](evals/resu
 ## How it works
 
 ```mermaid
-flowchart LR
+flowchart TD
     Inbox --> Screen
     Screen -->|newsletter or auto-reply| Skip
     Screen -->|no readable text| Person[Needs a person]
